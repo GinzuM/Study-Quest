@@ -1,12 +1,17 @@
 // =========================================================================
-// js/auth.js — Autenticação & Controle de Sessão Blindado para Vercel e Local
+// js/auth.js — Autenticação Estrita via Supabase (Compatível com Multi-Domínio)
 // =========================================================================
 
-const SUPABASE_URL = 'https://ffjbtzpending.supabase.co'; // Cole aqui a sua URL do Supabase se tiver
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'; // Cole aqui a sua ANON KEY do Supabase se tiver
+const SUPABASE_URL = 'COLE_AQUI_SUA_PROJECT_URL_DO_SUPABASE';
+const SUPABASE_ANON_KEY = 'COLE_AQUI_SUA_ANON_KEY_PUBLICA_DO_SUPABASE';
 
 let supabaseClient = null;
-const isRealSupabaseConfigured = SUPABASE_URL.startsWith('http') && !SUPABASE_URL.includes('pending');
+const isRealSupabaseConfigured =
+  SUPABASE_URL.startsWith('https://') &&
+  SUPABASE_URL.includes('.supabase.co') &&
+  !SUPABASE_URL.includes('pending') &&
+  !SUPABASE_URL.includes('COLE_AQUI') &&
+  SUPABASE_ANON_KEY.length > 40;
 
 try {
   if (window.supabase && isRealSupabaseConfigured) {
@@ -20,66 +25,39 @@ try {
     window.supabaseClient = supabaseClient;
   }
 } catch (err) {
-  console.warn('Aviso ao iniciar cliente Supabase:', err);
+  console.error('Erro ao iniciar cliente Supabase:', err);
 }
 
-// Deteta se está na página de login mesmo com '?' no final ou Clean URLs da Vercel (/pages/login)
+// Limpa resíduos legados inseguros da versão anterior
+function purgeLegacySessionData() {
+  try { localStorage.removeItem('docslab_auth_session'); } catch (e) {}
+  try { sessionStorage.removeItem('docslab_auth_session'); } catch (e) {}
+  if (window.name && window.name.startsWith('DOCSLAB_SESSION:')) {
+    window.name = '';
+  }
+}
+
 function isCurrentlyOnLoginPage() {
   const cleanPath = window.location.pathname.toLowerCase();
   return cleanPath.includes('/login') || cleanPath.includes('\\login') || !!document.getElementById('form-login');
 }
 
-function saveUnifiedSession(userObj) {
-  if (!userObj) return;
-  const serialized = JSON.stringify(userObj);
-  try { localStorage.setItem('docslab_auth_session', serialized); } catch (e) {}
-  try { sessionStorage.setItem('docslab_auth_session', serialized); } catch (e) {}
-  window.name = 'DOCSLAB_SESSION:' + serialized;
-}
-
-function getUnifiedSession() {
-  try {
-    const local = localStorage.getItem('docslab_auth_session');
-    if (local) return JSON.parse(local);
-  } catch (e) {}
-
-  try {
-    const sess = sessionStorage.getItem('docslab_auth_session');
-    if (sess) return JSON.parse(sess);
-  } catch (e) {}
-
-  if (window.name && window.name.startsWith('DOCSLAB_SESSION:')) {
-    try {
-      const data = JSON.parse(window.name.replace('DOCSLAB_SESSION:', ''));
-      localStorage.setItem('docslab_auth_session', JSON.stringify(data));
-      return data;
-    } catch (e) {}
+function getAppUrl(pathFromRoot) {
+  if (window.location.protocol.startsWith('http')) {
+    return window.location.origin + pathFromRoot;
   }
-  return null;
-}
-
-function clearUnifiedSession() {
-  try { localStorage.removeItem('docslab_auth_session'); } catch (e) {}
-  try { sessionStorage.removeItem('docslab_auth_session'); } catch (e) {}
-  window.name = '';
+  return isCurrentlyOnLoginPage()
+    ? (pathFromRoot === '/index.html' ? '../index.html' : 'login.html')
+    : pathFromRoot.replace(/^\//, '');
 }
 
 function redirectToMainApp() {
-  if (window.location.protocol.startsWith('http')) {
-    // Na Vercel ou LiveServer, vai sempre para a raiz limpa do domínio
-    window.location.href = window.location.origin + '/index.html';
-  } else {
-    window.location.href = '../index.html';
-  }
+  window.location.replace(getAppUrl('/index.html'));
 }
 
 function redirectToLogin() {
   if (!isCurrentlyOnLoginPage()) {
-    if (window.location.protocol.startsWith('http')) {
-      window.location.href = window.location.origin + '/pages/login.html';
-    } else {
-      window.location.href = 'pages/login.html';
-    }
+    window.location.replace(getAppUrl('/pages/login.html'));
   }
 }
 
@@ -102,109 +80,146 @@ window.toggleAuthMode = function() {
   if (isLoginVisible) {
     formLogin.classList.add('hidden');
     formRegister.classList.remove('hidden');
-    toggleBtn.textContent = 'Já possui uma conta? Faça Login';
+    if (toggleBtn) toggleBtn.textContent = 'Já possui uma conta? Faça Login';
   } else {
     formRegister.classList.add('hidden');
     formLogin.classList.remove('hidden');
-    toggleBtn.textContent = 'Não tem uma conta? Cadastre-se gratuitamente';
+    if (toggleBtn) toggleBtn.textContent = 'Não tem uma conta? Cadastre-se gratuitamente';
   }
 };
 
-// Handler global direto para o Login (Impede 100% o reload com '?')
 window.handleLoginSubmit = async function(e) {
   if (e) e.preventDefault();
   const email = (document.getElementById('login-email')?.value || '').trim().toLowerCase();
   const password = document.getElementById('login-password')?.value || '';
   const btn = document.getElementById('btn-submit-login');
 
-  if (!email) return false;
+  if (!email || !password) {
+    showFeedback('Informe e-mail e senha.', true);
+    return false;
+  }
+
+  if (!supabaseClient || !isRealSupabaseConfigured) {
+    showFeedback('Serviço de autenticação não configurado. Verifique as credenciais do Supabase.', true);
+    return false;
+  }
+
+  const originalText = btn ? btn.textContent : 'Entrar';
   if (btn) {
     btn.disabled = true;
     btn.textContent = 'Entrando...';
   }
 
-  if (supabaseClient && isRealSupabaseConfigured) {
-    try {
-      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if (!error && data && data.user) {
-        saveUnifiedSession({ id: data.user.id, email: data.user.email });
-        showFeedback('Login realizado! A entrar no Doc\'s Lab...', false);
-        setTimeout(() => redirectToMainApp(), 150);
-        return false;
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+    if (error || !data?.session || !data?.user) {
+      showFeedback('Falha no login: ' + (error?.message || 'Credenciais inválidas.'), true);
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = originalText;
       }
-      if (error) {
-        showFeedback('Erro: ' + error.message, true);
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = 'Entrar no Laboratório';
-        }
-        return false;
-      }
-    } catch (err) {
-      console.warn('Falha de rede Supabase, a usar sessão direta:', err);
+      return false;
+    }
+
+    showFeedback('Login realizado! Redirecionando...', false);
+    setTimeout(() => redirectToMainApp(), 150);
+  } catch (err) {
+    showFeedback('Erro de conexão com o servidor de autenticação. Tente novamente.', true);
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = originalText;
     }
   }
 
-  // Autenticação Direta Determinística por E-mail (Separa cada conta por e-mail mesmo sem chave Supabase)
-  const deterministicId = 'user_' + btoa(email).replace(/[^a-zA-Z0-9]/g, '').slice(0, 20);
-  saveUnifiedSession({ id: deterministicId, email });
-  showFeedback('Acesso liberado! A redirecionar...', false);
-  setTimeout(() => redirectToMainApp(), 150);
   return false;
 };
 
-// Handler global direto para o Cadastro
 window.handleRegisterSubmit = async function(e) {
   if (e) e.preventDefault();
   const email = (document.getElementById('register-email')?.value || '').trim().toLowerCase();
   const password = document.getElementById('register-password')?.value || '';
   const btn = document.getElementById('btn-submit-register');
 
-  if (!email) return false;
+  if (!email || password.length < 6) {
+    showFeedback('Informe um e-mail válido e senha com no mínimo 6 caracteres.', true);
+    return false;
+  }
+
+  if (!supabaseClient || !isRealSupabaseConfigured) {
+    showFeedback('Serviço de autenticação não configurado.', true);
+    return false;
+  }
+
+  const originalText = btn ? btn.textContent : 'Criar Conta';
   if (btn) {
     btn.disabled = true;
     btn.textContent = 'Criando conta...';
   }
 
-  if (supabaseClient && isRealSupabaseConfigured) {
-    try {
-      const { data, error } = await supabaseClient.auth.signUp({ email, password });
-      if (!error && data && data.user) {
-        saveUnifiedSession({ id: data.user.id, email: data.user.email });
-        showFeedback('Conta criada com sucesso! A entrar...', false);
-        setTimeout(() => redirectToMainApp(), 200);
-        return false;
+  try {
+    const redirectUrl = window.location.protocol.startsWith('http')
+      ? window.location.origin + '/pages/login.html'
+      : undefined;
+
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: redirectUrl ? { emailRedirectTo: redirectUrl } : undefined
+    });
+
+    if (error) {
+      showFeedback('Erro ao cadastrar: ' + error.message, true);
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = originalText;
       }
-      if (error) {
-        showFeedback('Erro ao cadastrar: ' + error.message, true);
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = 'Criar Conta Gratuita';
-        }
-        return false;
-      }
-    } catch (err) {}
+      return false;
+    }
+
+    if (data?.session && data?.user) {
+      showFeedback('Conta criada com sucesso! Redirecionando...', false);
+      setTimeout(() => redirectToMainApp(), 200);
+      return false;
+    }
+
+    showFeedback('Cadastro realizado. Confirme o link enviado ao seu e-mail antes de entrar.', false);
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
+  } catch (err) {
+    showFeedback('Erro de conexão ao criar conta. Tente novamente.', true);
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
   }
 
-  const deterministicId = 'user_' + btoa(email).replace(/[^a-zA-Z0-9]/g, '').slice(0, 20);
-  saveUnifiedSession({ id: deterministicId, email });
-  showFeedback('Conta criada! A entrar no Doc\'s Lab...', false);
-  setTimeout(() => redirectToMainApp(), 150);
   return false;
 };
 
 async function checkSessionGuard() {
+  purgeLegacySessionData();
   const onLogin = isCurrentlyOnLoginPage();
-  let activeUser = getUnifiedSession();
 
-  if (supabaseClient && isRealSupabaseConfigured) {
-    try {
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (session && session.user) {
-        activeUser = { id: session.user.id, email: session.user.email };
-        saveUnifiedSession(activeUser);
-      }
-    } catch (e) {}
+  if (!supabaseClient || !isRealSupabaseConfigured) {
+    if (!onLogin) {
+      redirectToLogin();
+    } else {
+      showFeedback('Configure SUPABASE_URL e SUPABASE_ANON_KEY válidas em js/auth.js.', true);
+    }
+    return;
+  }
+
+  let activeUser = null;
+  try {
+    const { data: { session }, error } = await supabaseClient.auth.getSession();
+    if (!error && session && session.user) {
+      activeUser = { id: session.user.id, email: session.user.email };
+    }
+  } catch (err) {
+    activeUser = null;
   }
 
   if (!activeUser && !onLogin) {
@@ -231,9 +246,18 @@ async function checkSessionGuard() {
 document.addEventListener('DOMContentLoaded', () => {
   checkSessionGuard();
 
-  document.querySelectorAll('#btn-logout').forEach(btn => {
+  if (supabaseClient) {
+    supabaseClient.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT') {
+        window.currentSessionUser = null;
+        redirectToLogin();
+      }
+    });
+  }
+
+  document.querySelectorAll('#btn-logout, .btn-logout').forEach(btn => {
     btn.addEventListener('click', async () => {
-      clearUnifiedSession();
+      purgeLegacySessionData();
       if (supabaseClient && isRealSupabaseConfigured) {
         try { await supabaseClient.auth.signOut(); } catch (e) {}
       }
