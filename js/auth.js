@@ -2,8 +2,8 @@
 // js/auth.js — Autenticação Estrita via Supabase (Compatível com Multi-Domínio)
 // =========================================================================
 
-const SUPABASE_URL = 'COLE_AQUI_SUA_PROJECT_URL_DO_SUPABASE';
-const SUPABASE_ANON_KEY = 'COLE_AQUI_SUA_ANON_KEY_PUBLICA_DO_SUPABASE';
+const SUPABASE_URL = 'https://sqhymzvkfqudmridwmop.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_flOOhNjr0YJ8es0EtyLG5w_csXqh0n_';
 
 let supabaseClient = null;
 const isRealSupabaseConfigured =
