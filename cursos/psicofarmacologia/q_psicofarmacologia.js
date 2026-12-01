@@ -59,7 +59,7 @@ window.QUESTIONS_DB = [
       "O sinal nunca é encerrado após a liberação."
     ],
     correta: 1,
-    explicacao: "Correta: Recaptação pré-sináptica (alvo de antidepressivos como ISRS) e degradação enzimática (ex.: MAO, acetilcolinesterase) são os principais mecanismos de término da transmissão sináptica."
+    explicacao: "Correta: Recaptação pré-sináptica (alvo de antidepressivos como ISRS e da cocaína) e degradação enzimática (ex.: MAO, acetilcolinesterase) são os principais mecanismos de término da transmissão sináptica."
   },
   {
     id: 5,
@@ -327,7 +327,7 @@ window.QUESTIONS_DB = [
     opcoes: [
       "Anulação completa do efeito dos medicamentos.",
       "Sinergismo depressor no SNC com risco elevado de sedação profunda, coma e depressão respiratória potencialmente fatal.",
-      "Crise maníaca eeuforia sem sono.",
+      "Crise maníaca e euforia sem sono.",
       "Melhora imediata da memória de trabalho."
     ],
     correta: 1,
@@ -409,4 +409,284 @@ window.QUESTIONS_DB = [
     id: 29,
     modulo: "Módulo 5: Antipsicóticos: Conceito, Vias Dopaminérgicas e Mecanismos",
     nivel: "Fácil",
-    enunciado: "Enquanto os antipsicóticos típicos de alta potência têm maior risco de efeitos motores (SEP), qual é o principal perfil de efeitos adversos exigindo monitoramento rigoroso com atípicos como O
+    enunciado: "Enquanto os antipsicóticos típicos de alta potência têm maior risco de efeitos motores (SEP), qual é o principal perfil de efeitos adversos exigindo monitoramento rigoroso com atípicos como OLANZAPINA e CLOZAPINA?",
+    opcoes: [
+      "Síndrome metabólica (ganho de peso acentuado, dislipidemia e risco de diabetes tipo 2).",
+      "Crise hipertensiva por ingestão de queijo.",
+      "Perda severa de peso e anorexia.",
+      "Insônia refratária e agitação extrema."
+    ],
+    correta: 0,
+    explicacao: "Correta: Olanzapina e clozapina possuem forte afinidade por receptores H1 e 5-HT2C, levando a aumento do apetite, ganho de peso e alterações metabólicas que exigem acompanhamento clínico."
+  },
+  {
+    id: 30,
+    modulo: "Módulo 5: Antipsicóticos: Conceito, Vias Dopaminérgicas e Mecanismos",
+    nivel: "Difícil",
+    enunciado: "Sobre a CLOZAPINA, antipsicótico atípico considerado padrão-ouro para a Esquizofrenia Refratária, qual cuidado laboratorial é obrigatório devido ao seu principal risco hematológico?",
+    opcoes: [
+      "Realização periódica de hemogramas para monitorar a contagem de leucócitos/neutrófilos devido ao risco de agranulocitose.",
+      "Exame diário de visão de cores.",
+      "Dieta sem tiramina para evitar efeito do queijo.",
+      "Nenhum exame laboratorial é necessário."
+    ],
+    correta: 0,
+    explicacao: "Correta: A clozapina é o antipsicótico de maior eficácia na esquizofrenia resistente, mas pode causar agranulocitose potencialmente fatal, exigindo monitoramento hematológico rigoroso."
+  },
+
+  // ===================== MÓDULO 6 =====================
+  {
+    id: 31,
+    modulo: "Módulo 6: Drogas Psicotrópicas, Via Mesolímbica e Classificações",
+    nivel: "Fácil",
+    enunciado: "Na classificação farmacológica clássica de Chaloult (também grafado Chaillout) segundo o efeito predominante sobre o SNC, como são divididas as drogas psicotrópicas?",
+    opcoes: [
+      "Apenas em lícitas e ilícitas.",
+      "Depressoras do SNC (psicolépticos), Estimulantes do SNC (psicoanalépticos) e Perturbadoras/Alucinógenas do SNC (psicodislépticos).",
+      "Antidepressivos, antibióticos e analgésicos.",
+      "Apenas em naturais e artificiais."
+    ],
+    correta: 1,
+    explicacao: "Correta: As substâncias psicoativas classificam-se em depressoras (lentificam o SNC), estimulantes (aceleram o SNC) e perturbadoras (alteram qualitativamente a percepção/consciência)."
+  },
+  {
+    id: 32,
+    modulo: "Módulo 6: Drogas Psicotrópicas, Via Mesolímbica e Classificações",
+    nivel: "Fácil",
+    enunciado: "Assinale a alternativa que apresenta APENAS exemplos de drogas DEPRESSORAS do Sistema Nervoso Central:",
+    opcoes: [
+      "Cocaína, anfetamina, cafeína e nicotina.",
+      "Álcool, benzodiazepínicos, barbitúricos, opioides (heroína/morfina) e inalantes/solventes.",
+      "LSD, psilocibina, maconha e crack.",
+      "Metilfenidato, ecstasy e DMT."
+    ],
+    correta: 1,
+    explicacao: "Correta: Álcool, BZDs, barbitúricos, opioides e solventes deprimem a atividade do SNC; cocaína/anfetamina/nicotina/cafeína são estimulantes; LSD/psilocibina/maconha são perturbadoras."
+  },
+  {
+    id: 33,
+    modulo: "Módulo 6: Drogas Psicotrópicas, Via Mesolímbica e Classificações",
+    nivel: "Médio",
+    enunciado: "Sobre as drogas ESTIMULANTES do SNC (como cocaína, crack, anfetaminas, nicotina e cafeína), assinale a alternativa correta:",
+    opcoes: [
+      "O álcool é o principal representante dos estimulantes porque deixa a pessoa falante em festas.",
+      "Cocaína e crack aumentam intensamente a dopamina sináptica (bloqueando sua recaptação), sendo que o crack, por ser fumado, chega em segundos ao cérebro gerando pico curto e fissura intensa.",
+      "A nicotina não causa dependência física por ser uma substância lícita.",
+      "Estimulantes reduzem a frequência cardíaca e provocam sono profundo imediato."
+    ],
+    correta: 1,
+    explicacao: "Correta: A via pulmonar do crack produz absorção ultrarrápida e queda abrupta, explicando seu elevado potencial de fissura e compulsão; o álcool é depressor, não estimulante."
+  },
+  {
+    id: 34,
+    modulo: "Módulo 6: Drogas Psicotrópicas, Via Mesolímbica e Classificações",
+    nivel: "Médio",
+    enunciado: "Em relação às drogas PERTURBADORAS (alucinógenas) do SNC, assinale a alternativa que relaciona corretamente as substâncias aos seus mecanismos predominantes:",
+    opcoes: [
+      "Maconha (THC) atua em receptores endocanabinoides CB1; alucinógenos clássicos (LSD, psilocibina, DMT) atuam principalmente como agonistas serotoninérgicos 5-HT2A.",
+      "LSD e psilocibina atuam bloqueando receptores opioides mu.",
+      "A maconha é classificada exclusivamente como estimulante puro.",
+      "Drogas perturbadoras não alteram a sensopercepção nem a noção de tempo."
+    ],
+    correta: 0,
+    explicacao: "Correta: THC liga-se aos receptores CB1 (sistema endocanabinoide), enquanto LSD, psilocibina e DMT atuam como agonistas 5-HT2A produzindo alterações qualitativas da percepção."
+  },
+  {
+    id: 35,
+    modulo: "Módulo 6: Drogas Psicotrópicas, Via Mesolímbica e Classificações",
+    nivel: "Médio",
+    enunciado: "Qual foi a principal mudança estrutural trazida pelo DSM-5 em comparação à CID-10 (F10–F19) e ao DSM-IV na classificação dos transtornos relacionados ao uso de substâncias?",
+    opcoes: [
+      "O DSM-5 proibiu o diagnóstico de transtorno por uso de álcool.",
+      "Enquanto a CID-10 separa 'Uso Nocivo' e 'Síndrome de Dependência' em categorias distintas, o DSM-5 unifica abuso e dependência em um espectro contínuo chamado 'Transtorno por Uso de Substância' (com 11 critérios, incluindo a fissura/craving).",
+      "O DSM-5 passou a exigir problemas policiais/legais como único critério obrigatório.",
+      "Não houve nenhuma mudança entre a CID-10 e o DSM-5."
+    ],
+    correta: 1,
+    explicacao: "Correta: O DSM-5 adotou uma abordagem dimensional única (Transtorno por Uso de Substância), incluiu o critério de fissura (craving) e removeu o critério de problemas legais."
+  },
+  {
+    id: 36,
+    modulo: "Módulo 6: Drogas Psicotrópicas, Via Mesolímbica e Classificações",
+    nivel: "Difícil",
+    enunciado: "No DSM-5 / DSM-5-TR, como é classificada a gravidade do Transtorno por Uso de Substância (Leve, Moderado ou Grave) conforme o número de critérios preenchidos em um período de 12 meses?",
+    opcoes: [
+      "Leve: 1 critério; Moderado: 2 critérios; Grave: 3 critérios.",
+      "Leve: 2 a 3 critérios; Moderado: 4 a 5 critérios; Grave: 6 ou mais critérios.",
+      "Leve: 5 critérios; Moderado: 8 critérios; Grave: todos os 11 critérios obrigatoriamente.",
+      "A gravidade depende exclusivamente da substância ser lícita ou ilícita."
+    ],
+    correta: 1,
+    explicacao: "Correta: No DSM-5, preencher 2–3 critérios em 12 meses classifica o TUS como Leve; 4–5 critérios como Moderado; e 6 ou mais critérios como Grave."
+  },
+
+  // ===================== QUESTÕES COMPLEMENTARES (ROTEIRO 2) =====================
+  {
+    id: 37,
+    modulo: "Módulo 4: Benzodiazepínicos: Conceito, Mecanismo e Uso Racional",
+    nivel: "Médio",
+    enunciado: "Em relação ao contexto clínico de indicação dos benzodiazepínicos no manejo da ansiedade (Elisabetsky et al., 2021), assinale a alternativa correta:",
+    opcoes: [
+      "Devem ser usados continuamente por toda a vida para eliminar qualquer forma de ansiedade cotidiana fisiológica.",
+      "São indicados em contextos delimitados — como alívio rápido de crises agudas/ataques de pânico, ansiedade situacional intensa ou terapia-ponte de curto prazo (2 a 4 semanas) enquanto antidepressivos ISRS/IRSN iniciam seu efeito.",
+      "Substituem completamente a psicoterapia e os ISRS no tratamento crônico do Transtorno de Ansiedade Generalizada.",
+      "Demoram de 4 a 6 semanas para produzir qualquer alívio ansioso."
+    ],
+    correta: 1,
+    explicacao: "Correta: Pelo início rápido de ação e pelo risco de tolerância/dependência no uso prolongado, os BZDs têm indicação preferencial em crises agudas ou como ponte temporária até a resposta dos antidepressivos de primeira linha."
+  },
+  {
+    id: 38,
+    modulo: "Módulo 4: Benzodiazepínicos: Conceito, Mecanismo e Uso Racional",
+    nivel: "Médio",
+    enunciado: "Dentre os principais representantes dos benzodiazepínicos (como diazepam, clonazepam, alprazolam, lorazepam, bromazepam e midazolam), qual conjunto descreve corretamente seus efeitos colaterais motores e cognitivos mais relevantes?",
+    opcoes: [
+      "Galactorreia, parkinsonismo rígido, discinesia tardia e aumento de prolactina.",
+      "Crise hipertensiva alimentar por tiramina e perda severa de apetite.",
+      "Sedação/sonolência diurna, lentificação psicomotora, ataxia (incoordenação motora), fala arrastada (disartria), amnésia anterógrada, quedas em idosos e eventual reação paradoxal.",
+      "Alucinações visuais coloridas, sinestesia e midríase extrema."
+    ],
+    correta: 2,
+    explicacao: "Correta: Como potencializam difusamente o sistema inibitório GABAérgico no SNC, os benzodiazepínicos produzem sedação, ataxia, disartria, prejuízo de memória recente (amnésia anterógrada) e risco elevado de quedas e delirium em idosos."
+  },
+  {
+    id: 39,
+    modulo: "Módulo 5: Antipsicóticos: Conceito, Vias Dopaminérgicas e Mecanismos",
+    nivel: "Médio",
+    enunciado: "Os antipsicóticos típicos (especialmente os de baixa potência, como a clorpromazina) produzem efeitos colaterais importantes mediados por OUTROS neurotransmissores além da dopamina. Assinale a associação correta entre receptor bloqueado e efeito adverso:",
+    opcoes: [
+      "Bloqueio M1: hipotensão ortostática; Bloqueio H1: boca seca; Bloqueio Alfa-1: apenas alucinações.",
+      "Bloqueio Muscarínico M1 (acetilcolina): boca seca, visão turva, constipação e retenção urinária; Bloqueio Histamínico H1: sedação e ganho de peso; Bloqueio Alfa-1 adrenérgico: hipotensão postural/tontura.",
+      "Bloqueio GABA-A: parkinsonismo; Bloqueio NMDA: galactorreia.",
+      "Os antipsicóticos típicos são totalmente seletivos para D2 e não afetam outros sistemas de neurotransmissores."
+    ],
+    correta: 1,
+    explicacao: "Correta: O perfil farmacológico 'sujo' (pouco seletivo) dos típicos de baixa potência bloqueia M1 (efeitos anticolinérgicos), H1 (sedação/ganho de peso) e alfa-1 adrenérgico (hipotensão ortostática e risco de síncope)."
+  },
+  {
+    id: 40,
+    modulo: "Módulo 5: Antipsicóticos: Conceito, Vias Dopaminérgicas e Mecanismos",
+    nivel: "Difícil",
+    enunciado: "Quanto aos efeitos colaterais estritamente DOPAMINÉRGICOS dos antipsicóticos típicos, assinale a correlação correta entre a via cerebral bloqueada e o efeito adverso resultante:",
+    opcoes: [
+      "Via nigroestriatal: Sintomas Extrapiramidais (distonia, acatisia, parkinsonismo, discinesia tardia); Via tuberoinfundibular: hiperprolactinemia; Via mesocortical: piora de sintomas negativos e cognitivos.",
+      "Via mesolímbica: hiperprolactinemia; Via tuberoinfundibular: parkinsonismo; Via nigroestriatal: melhora de delírios.",
+      "Via mesocortical: redução completa da prolactina; Via nigroestriatal: melhora da coordenação motora.",
+      "Apenas a via mesolímbica possui receptores D2 sensíveis a antipsicóticos típicos."
+    ],
+    correta: 0,
+    explicacao: "Correta: O bloqueio D2 na via mesolímbica é terapêutico, mas o bloqueio simultâneo nas outras três vias dopaminérgicas gera SEP (nigroestriatal), hiperprolactinemia (tuberoinfundibular) e síndrome deficitária secundária/piora de sintomas negativos (mesocortical)."
+  },
+  {
+    id: 41,
+    modulo: "Módulo 5: Antipsicóticos: Conceito, Vias Dopaminérgicas e Mecanismos",
+    nivel: "Difícil",
+    enunciado: "Como o mecanismo de antagonismo combinado 5-HT2A / D2 dos antipsicóticos atípicos explica seu papel diferenciado no manejo dos SINTOMAS POSITIVOS e dos SINTOMAS NEGATIVOS da Esquizofrenia?",
+    opcoes: [
+      "Eles eliminam completamente toda a dopamina do córtex pré-frontal, piorando os sintomas negativos para tratar os positivos.",
+      "O bloqueio D2 predominante na via mesolímbica controla os sintomas positivos, enquanto o bloqueio dos receptores serotoninérgicos 5-HT2A na via mesocortical desinibe (aumenta) a liberação de dopamina no córtex pré-frontal, favorecendo o manejo dos sintomas negativos e cognitivos.",
+      "Eles bloqueiam exclusivamente receptores 5-HT2A sem nenhuma interação com receptores dopaminérgicos D2.",
+      "Eles tratam apenas sintomas negativos e são ineficazes contra delírios e alucinações."
+    ],
+    correta: 1,
+    explicacao: "Correta: Como a serotonina agindo em 5-HT2A normalmente freia a liberação de dopamina nas vias mesocortical e nigroestriatal, o bloqueio 5-HT2A aumenta a dopamina no córtex pré-frontal (ajudando sintomas negativos) e no estriado (reduzindo SEP), mantendo o controle dos positivos na via mesolímbica."
+  },
+  {
+    id: 42,
+    modulo: "Módulo 5: Antipsicóticos: Conceito, Vias Dopaminérgicas e Mecanismos",
+    nivel: "Médio",
+    enunciado: "Sobre as indicações terapêuticas e os efeitos adversos específicos dos antipsicóticos atípicos (2ª geração), assinale a alternativa correta:",
+    opcoes: [
+      "São indicados exclusivamente na esquizofrenia e nunca utilizados no Transtorno Bipolar ou na depressão resistente.",
+      "Estão livres de qualquer efeito colateral metabólico, endócrino ou sedativo.",
+      "Além da esquizofrenia, têm indicações no Transtorno Bipolar e potencialização antidepressiva; seus principais colaterais incluem ganho de peso/síndrome metabólica (bloqueio H1 e 5-HT2C, marcante em olanzapina/clozapina), hiperprolactinemia (mais comum com risperidona) e risco de agranulocitose com clozapina.",
+      "Todos os atípicos causam mais parkinsonismo e discinesia tardia do que o haloperidol."
+    ],
+    correta: 2,
+    explicacao: "Correta: Os atípicos possuem amplo espectro de indicações clínicas, mas exigem vigilância de perfil metabólico (especialmente olanzapina e clozapina), prolactina (risperidona/paliperidona) e hemograma (clozapina)."
+  },
+  {
+    id: 43,
+    modulo: "Módulo 6: Drogas Psicotrópicas, Via Mesolímbica e Classificações",
+    nivel: "Médio",
+    enunciado: "De acordo com a classificação das drogas psicotrópicas prevista por Chaloult (Chaillout) conforme sua atuação no SNC, assinale a alternativa que associa corretamente cada classe aos seus representantes:",
+    opcoes: [
+      "Psicolépticos (depressoras): cocaína e LSD; Psicoanalépticos (estimulantes): álcool e morfina; Psicodislépticos (perturbadoras): diazepam.",
+      "Psicolépticos (depressoras): álcool, benzodiazepínicos, opioides e inalantes; Psicoanalépticos (estimulantes): cocaína, crack, anfetaminas, nicotina e cafeína; Psicodislépticos (perturbadoras): maconha (THC), LSD, psilocibina, DMT e cetamina.",
+      "Psicolépticos: apenas café e chá; Psicoanalépticos: apenas maconha; Psicodislépticos: apenas tabaco.",
+      "A classificação de Chaloult divide as drogas exclusivamente em legais e ilegais."
+    ],
+    correta: 1,
+    explicacao: "Correta: A classificação farmacológica de Chaloult (Chaillout) agrupa as drogas pelo efeito predominante no SNC: depressoras (psicolépticos), estimulantes (psicoanalépticos) e perturbadoras/alucinógenas (psicodislépticos)."
+  },
+  {
+    id: 44,
+    modulo: "Módulo 6: Drogas Psicotrópicas, Via Mesolímbica e Classificações",
+    nivel: "Médio",
+    enunciado: "Qual é o papel da via dopaminérgica mesolímbica nos efeitos reforçadores e motivacionais envolvidos no uso e abuso de drogas?",
+    opcoes: [
+      "A ativação da projeção da Área Tegmental Ventral (ATV) ao Núcleo Accumbens provoca liberação rápida e suprafisiológica de dopamina, gerando reforço positivo, aprendizado associativo de pistas e saliência motivacional (impulso de busca/fissura).",
+      "A via mesolímbica atua apenas no controle motor fino dos dedos e não participa da dependência.",
+      "Apenas drogas estimulantes ativam a via mesolímbica; álcool e opioides nunca elevam dopamina no Núcleo Accumbens.",
+      "A liberação de dopamina no Núcleo Accumbens inibe a motivação e impede que a pessoa volte a usar a droga."
+    ],
+    correta: 0,
+    explicacao: "Correta: Quase todas as drogas de abuso convergem aumentando a liberação de dopamina na via mesolímbica (ATV → Núcleo Accumbens), sinalizando valor motivacional extremo e reforçando a repetição do comportamento de uso."
+  },
+  {
+    id: 45,
+    modulo: "Módulo 6: Drogas Psicotrópicas, Via Mesolímbica e Classificações",
+    nivel: "Difícil",
+    enunciado: "No uso crônico de substâncias de abuso, quais neuroadaptações na via mesolímbica e no córtex pré-frontal explicam a perda de controle e a compulsão pelo uso?",
+    opcoes: [
+      "Aumento permanente de receptores D2 com hipersensibilidade extrema a prazeres simples do cotidiano.",
+      "Fortalecimento progressivo do córtex pré-frontal, aumentando o autocontrole a cada episódio de uso.",
+      "Regulação negativa (down-regulation) de receptores D2 no estriado (gerando anedonia frente a recompensas naturais) e hipofrontalidade (queda do controle inibitório), levando à transição do reforço positivo para o reforço negativo (uso para aliviar a disforia/abstinência).",
+      "Desaparecimento total da memória associada aos ambientes onde a droga era consumida."
+    ],
+    correta: 2,
+    explicacao: "Correta: Com a superestimulação repetida, o cérebro reduz a sensibilidade dopaminérgica (down-regulation de D2) e perde controle inibitório pré-frontal, fazendo o usuário consumir cada vez mais para aliviar o mal-estar da falta (reforço negativo)."
+  },
+  {
+    id: 46,
+    modulo: "Módulo 6: Drogas Psicotrópicas, Via Mesolímbica e Classificações",
+    nivel: "Médio",
+    enunciado: "Qual mecanismo de neurotransmissão explica diretamente o surgimento de PSICOSE INDUZIDA por drogas excitatórias como a cocaína e o crack?",
+    opcoes: [
+      "Bloqueio irreversível dos receptores GABA-A na medula espinal.",
+      "Inibição direta do transportador pré-sináptico de recaptação de dopamina (DAT), provocando acúmulo maciço de dopamina na fenda sináptica e hiperestimulação dos receptores D2 na via mesolímbica.",
+      "Redução drástica da dopamina na via mesolímbica com aumento exclusivo de melatonina.",
+      "Bloqueio dos receptores D2 pós-sinápticos de forma idêntica ao haloperidol."
+    ],
+    correta: 1,
+    explicacao: "Correta: Ao bloquear o DAT, a cocaína impede a recaptação de dopamina, gerando um estado hiperdopaminérgico intenso nos receptores D2 mesolímbicos — mecanismo que reproduz sintomas positivos da esquizofrenia (delírios persecutórios e alucinações)."
+  },
+  {
+    id: 47,
+    modulo: "Módulo 6: Drogas Psicotrópicas, Via Mesolímbica e Classificações",
+    nivel: "Difícil",
+    enunciado: "Comparando duas drogas estimulantes capazes de induzir quadros psicóticos paranoides — cocaína e anfetaminas/metanfetamina — qual é a diferença fundamental em seus mecanismos de ação sobre o terminal dopaminérgico?",
+    opcoes: [
+      "A cocaína atua apenas na serotonina e as anfetaminas apenas na acetilcolina.",
+      "A cocaína age bloqueando o transportador DAT (impedindo a recaptação da dopamina já liberada), enquanto as anfetaminas, além de inibir a recaptação, entram no neurônio, deslocam dopamina das vesículas e invertem o DAT promovendo liberação ativa na fenda.",
+      "As anfetaminas bloqueiam receptores D2 e a cocaína bloqueia receptores 5-HT2A.",
+      "Não existe nenhuma diferença farmacológica entre o mecanismo da cocaína e o das anfetaminas."
+    ],
+    correta: 1,
+    explicacao: "Correta: Ambas geram hiperdopaminergia mesolímbica intensa capaz de precipitar psicose, mas a cocaína é um bloqueador puro de recaptação (DAT/NET/SERT), enquanto as anfetaminas promovem também liberação ativa e reversão do transportador."
+  },
+  {
+    id: 48,
+    modulo: "Módulo 6: Drogas Psicotrópicas, Via Mesolímbica e Classificações",
+    nivel: "Difícil",
+    enunciado: "Além da hiperdopaminergia induzida por estimulantes (cocaína/anfetaminas), quais outros mecanismos de neurotransmissão estão associados a quadros psicóticos ou alucinatórios induzidos por substâncias perturbadoras?",
+    opcoes: [
+      "Antagonismo de receptores glutamatérgicos NMDA (cetamina e PCP), agonismo de receptores serotoninérgicos 5-HT2A (LSD, psilocibina, DMT) e ativação intensa de receptores canabinoides CB1 (altas doses de THC em indivíduos vulneráveis).",
+      "Apenas a inibição de receptores de adenosina pela cafeína em doses baixas.",
+      "Exclusivamente o bloqueio da enzima acetilcolinesterase pelo álcool.",
+      "Somente o antagonismo de receptores opioides pela naloxona."
+    ],
+    correta: 0,
+    explicacao: "Correta: A psicose induzida por substâncias pode emergir por múltiplas vias além da dopamina (DAT/D2): hipofunção NMDA (cetamina/PCP), hiperativação 5-HT2A (alucinógenos clássicos) e modulação CB1 (THC em altas doses/vulnerabilidade)."
+  }
+];
