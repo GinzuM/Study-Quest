@@ -5,7 +5,117 @@
 window.loadedCourseData = { topics: [], tree: [], flashcards: [], quiz: [], simulado: [] };
 window.generatedCourseModules = [];
 
-// 1. Carregamento Dinâmico dos Scripts do Curso
+// 1. Carregamento Dinâmico dos Scripts do Curso (com adaptador DT_MODULES / QUESTIONS_DB)
+function stripHtmlToRichText(str) {
+  return String(str || '')
+    .replace(/<\s*(strong|b)\b[^>]*>([\s\S]*?)<\/\s*\1\s*>/gi, '**$2**')
+    .replace(/<\s*br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/[ \t]+/g, ' ')
+    .trim();
+}
+
+function adaptModernCourseData(meta) {
+  const mods = Array.isArray(window.DT_MODULES) ? window.DT_MODULES : [];
+  const rawQuestions = Array.isArray(window.QUESTIONS_DB) ? window.QUESTIONS_DB : [];
+
+  const topics = [];
+  const flashcards = [];
+
+  mods.forEach((mod, mIdx) => {
+    const modNum = Number(mod.id) || (mIdx + 1);
+    const topicId = `mod_${modNum}`;
+    const title = `${modNum}. ${mod.titulo || mod.modulo || `Módulo ${modNum}`}`;
+
+    const paragraphs = [];
+    let firstAlert = '';
+
+    (mod.topicos || []).forEach(t => {
+      const sub = stripHtmlToRichText(t.subtopico);
+      const res = stripHtmlToRichText(t.resumo);
+      const exp = stripHtmlToRichText(t.explicacao);
+
+      if (sub && res) paragraphs.push(`**${sub}** — ${res}`);
+      else if (sub) paragraphs.push(`**${sub}**`);
+      else if (res) paragraphs.push(res);
+
+      if (exp) paragraphs.push(exp);
+
+      if (Array.isArray(t.pontosChave) && t.pontosChave.length > 0) {
+        paragraphs.push(`**Pontos-chave:** ${t.pontosChave.map(stripHtmlToRichText).filter(Boolean).join(' • ')}`);
+      }
+      if (t.exemplo) {
+        paragraphs.push(`**Exemplo prático:** ${stripHtmlToRichText(t.exemplo)}`);
+      }
+      if (t.alerta) {
+        const cleanAlert = stripHtmlToRichText(t.alerta);
+        if (!firstAlert) firstAlert = cleanAlert;
+        paragraphs.push(`**Ponto de atenção:** ${cleanAlert}`);
+      }
+    });
+
+    topics.push({
+      id: topicId,
+      title,
+      content: paragraphs.join('\n') || title,
+      mnemonic: firstAlert || `Revise os conceitos essenciais de ${mod.titulo || `Módulo ${modNum}`}.`
+    });
+
+    (mod.flashcards || []).forEach(fc => {
+      flashcards.push({
+        topicId,
+        category: mod.modulo || `Módulo ${modNum}`,
+        question: stripHtmlToRichText(fc.frente),
+        answer: stripHtmlToRichText(fc.verso)
+      });
+    });
+  });
+
+  const validTopicIds = new Set(topics.map(t => t.id));
+  const quiz = rawQuestions.map((q, idx) => {
+    const mMatch = String(q.modulo || '').match(/m[oó]dulo\s*(\d+)/i);
+    let topicId = mMatch ? `mod_${Number(mMatch[1])}` : (topics[idx % Math.max(1, topics.length)]?.id || 'mod_1');
+    if (!validTopicIds.has(topicId) && topics.length > 0) {
+      topicId = topics[idx % topics.length].id;
+    }
+    return {
+      topicId,
+      label: q.modulo || 'Questão Oficial',
+      question: stripHtmlToRichText(q.enunciado),
+      options: (q.opcoes || []).map(stripHtmlToRichText),
+      correct: Number(q.correta) || 0,
+      explanation: stripHtmlToRichText(q.explicacao),
+      hint: q.nivel
+        ? `Nível ${q.nivel} • Revise ${q.modulo || 'o módulo correspondente'}.`
+        : 'Consulte a teoria rápida abaixo para revisar o conceito.'
+    };
+  });
+
+  const simQuestions = [];
+  topics.forEach(t => {
+    const modQs = quiz.filter(q => q.topicId === t.id);
+    simQuestions.push(...modQs.slice(0, 2));
+  });
+  const finalSimPool = simQuestions.length > 0 ? simQuestions : quiz.slice(0, 12);
+
+  const simulado = finalSimPool.length > 0 ? [{
+    moduleId: 1,
+    title: `Simulado Oficial de ${meta.title}`,
+    explanationNumber: 1,
+    explanation: `Avaliação integradora com ${finalSimPool.length} questões distribuídas pelos ${topics.length} módulos da disciplina.`,
+    questions: finalSimPool.map((q, idx) => ({
+      number: idx + 1,
+      type: 'mc',
+      label: q.label || 'Questão Oficial',
+      question: q.question,
+      options: q.options,
+      correct: q.correct
+    }))
+  }] : [];
+
+  return { topics, tree: [], flashcards, quiz, simulado };
+}
+
 window.loadActiveCourseScripts = function(courseKey, callback) {
   const meta = window.CATALOG_COURSES[courseKey] || window.CATALOG_COURSES.psicopatologia;
   window.userState.activeCourse = meta.id;
@@ -14,6 +124,8 @@ window.loadActiveCourseScripts = function(courseKey, callback) {
   document.querySelectorAll('script[data-dynamic-course]').forEach(s => s.remove());
   window.studyData = undefined;
   window.questionsData = undefined;
+  window.DT_MODULES = undefined;
+  window.QUESTIONS_DB = undefined;
 
   const s1 = document.createElement('script');
   s1.src = meta.dtPath;
@@ -24,11 +136,24 @@ window.loadActiveCourseScripts = function(courseKey, callback) {
     s2.src = meta.qPath;
     s2.setAttribute('data-dynamic-course', 'q');
     s2.onload = () => {
-      window.loadedCourseData.topics = (typeof studyData !== 'undefined' && studyData.topics) ? studyData.topics : [];
-      window.loadedCourseData.tree = (typeof studyData !== 'undefined' && studyData.tree) ? studyData.tree : [];
-      window.loadedCourseData.flashcards = (typeof studyData !== 'undefined' && studyData.flashcards) ? studyData.flashcards : [];
-      window.loadedCourseData.quiz = (typeof questionsData !== 'undefined' && questionsData.quiz) ? questionsData.quiz : [];
-      window.loadedCourseData.simulado = (typeof questionsData !== 'undefined' && questionsData.simulado) ? questionsData.simulado : [];
+      const hasLegacyStudy = (typeof window.studyData !== 'undefined' && window.studyData && Array.isArray(window.studyData.topics) && window.studyData.topics.length > 0);
+      const hasLegacyQuestions = (typeof window.questionsData !== 'undefined' && window.questionsData && Array.isArray(window.questionsData.quiz) && window.questionsData.quiz.length > 0);
+
+      if (hasLegacyStudy && hasLegacyQuestions) {
+        window.loadedCourseData.topics = window.studyData.topics;
+        window.loadedCourseData.tree = window.studyData.tree || [];
+        window.loadedCourseData.flashcards = window.studyData.flashcards || [];
+        window.loadedCourseData.quiz = window.questionsData.quiz;
+        window.loadedCourseData.simulado = window.questionsData.simulado || [];
+      } else {
+        const adapted = adaptModernCourseData(meta);
+        window.loadedCourseData.topics = adapted.topics;
+        window.loadedCourseData.tree = adapted.tree;
+        window.loadedCourseData.flashcards = adapted.flashcards;
+        window.loadedCourseData.quiz = adapted.quiz;
+        window.loadedCourseData.simulado = adapted.simulado;
+      }
+
       window.buildStructuredModules();
       if (callback) callback();
     };
