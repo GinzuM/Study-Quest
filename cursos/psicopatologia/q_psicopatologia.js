@@ -495,4 +495,200 @@ window.QUESTIONS_DB = [
     id: 35,
     modulo: "Módulo 6: Espectro da Esquizofrenia e Outros Transtornos Psicóticos",
     nivel: "Difícil",
-    enunciado: "Qual critério é
+    enunciado: "Qual critério é essencial segundo o DSM-5-TR para diferenciar o Transtorno Esquizoafetivo de um Transtorno Depressivo ou Bipolar com características psicóticas?",
+    opcoes: [
+      "Ocorrência exclusiva de alucinações visuais durante episódios de mania.",
+      "Presença de delírios ou alucinações por pelo menos 2 semanas na ausência de um episódio de humor maior durante o curso da doença, além de sintomas de humor presentes na maior parte da duração total.",
+      "Duração máxima dos sintomas psicóticos inferior a 7 dias.",
+      "Ausência completa de episódios depressivos ou maníacos ao longo da vida."
+    ],
+    correta: 1,
+    explicacao: "Correta: No Transtorno Esquizoafetivo há pelo menos 2 semanas de sintomas psicóticos sem episódio de humor (Critério B) e episódios de humor na maior parte da duração total da doença (Critério C); no transtorno do humor com psicose, os sintomas psicóticos só ocorrem durante os episódios afetivos."
+  },
+  {
+    id: 36,
+    modulo: "Módulo 6: Espectro da Esquizofrenia e Outros Transtornos Psicóticos",
+    nivel: "Médio",
+    enunciado: "No manejo contemporâneo das psicoses alinhado à Atenção Psicossocial, qual diretriz caracteriza o cuidado integral?",
+    opcoes: [
+      "Internação asilar prolongada como primeira escolha e isolamento familiar.",
+      "Uso isolado de antipsicóticos, dispensando psicoterapia e inserção comunitária.",
+      "Integração entre farmacoterapia, psicoterapia, suporte familiar, acompanhamento em CAPS e ações de autonomia, cidadania e combate ao estigma.",
+      "Substituição da escuta clínica por protocolos punitivos de contenção."
+    ],
+    correta: 2,
+    explicacao: "Correta: O cuidado contemporâneo das psicoses articula antipsicóticos com intervenções psicossociais, apoio à família, rede CAPS e garantia de autonomia e cidadania."
+  },
+
+  // ===================== MÓDULO 7 =====================
+  {
+    id: 37,
+    modulo: "Módulo 7: Transtornos Dissociativos e Transtornos Alimentares",
+    nivel: "Fácil",
+    enunciado: "Qual característica define o núcleo psicopatológico dos Transtornos Dissociativos?",
+    opcoes: [
+      "Aumento voluntário da concentração em tarefas cotidianas.",
+      "Ruptura ou descontinuidade involuntária na integração normal da consciência, memória, identidade, percepção e controle motor.",
+      "Presença obrigatória de delírios sistematizados de grandeza.",
+      "Restrição calórica extrema motivada por medo de ganho de peso."
+    ],
+    correta: 1,
+    explicacao: "Correta: Os Transtornos Dissociativos envolvem falhas involuntárias na integração de funções psíquicas normalmente articuladas (consciência, memória, identidade, emoção e percepção), frequentemente associadas a eventos traumáticos."
+  },
+  {
+    id: 38,
+    modulo: "Módulo 7: Transtornos Dissociativos e Transtornos Alimentares",
+    nivel: "Médio",
+    enunciado: "Sobre o Transtorno Dissociativo de Identidade (TDI), assinale a alternativa correta:",
+    opcoes: [
+      "É sinônimo clínico de Esquizofrenia, caracterizando-se principalmente por alucinações auditivas crônicas.",
+      "Caracteriza-se pela ruptura da identidade com dois ou mais estados de personalidade distintos e lacunas recorrentes na recordação de eventos cotidianos ou traumáticos, não explicadas por esquecimento comum.",
+      "Resulta exclusivamente de práticas culturais ou religiosas amplamente aceitas.",
+      "Não possui relação epidemiológica com histórico de trauma precoce severo."
+    ],
+    correta: 1,
+    explicacao: "Correta: O TDI envolve alternância de estados de identidade distintos acompanhada de amnésia dissociativa recorrente, sendo fortemente associado a traumas graves na infância; não se confunde com Esquizofrenia."
+  },
+  {
+    id: 39,
+    modulo: "Módulo 7: Transtornos Dissociativos e Transtornos Alimentares",
+    nivel: "Médio",
+    enunciado: "No Transtorno de Despersonalização/Desrealização, qual característica clínica é fundamental para diferenciá-lo de um quadro psicótico?",
+    opcoes: [
+      "O sujeito perde completamente o contato com a realidade e desenvolve delírios bizarros.",
+      "O teste de realidade permanece intacto: a pessoa percebe a estranheza sobre si (despersonalização) ou sobre o ambiente (desrealização) como sensações subjetivas, não como fatos literais.",
+      "Há perda permanente de toda a memória autobiográfica desde o nascimento.",
+      "Os sintomas ocorrem apenas durante o sono REM."
+    ],
+    correta: 1,
+    explicacao: "Correta: Na despersonalização (sentir-se fora do próprio corpo/mente) e na desrealização (ambiente parecer irreal ou onírico), o teste de realidade está preservado."
+  },
+  {
+    id: 40,
+    modulo: "Módulo 7: Transtornos Dissociativos e Transtornos Alimentares",
+    nivel: "Médio",
+    enunciado: "O que caracteriza a Amnésia Dissociativa?",
+    opcoes: [
+      "Esquecimento esperado de compromissos rotineiros por sobrecarga de trabalho.",
+      "Perda de memória causada diretamente por traumatismo cranioencefálico ou demência degenerativa.",
+      "Incapacidade de recordar informações autobiográficas importantes, geralmente de natureza traumática ou estressante, incompatível com esquecimento comum e podendo ocorrer com fuga dissociativa.",
+      "Recusa consciente e simulada de responder perguntas em entrevista pericial."
+    ],
+    correta: 2,
+    explicacao: "Correta: A Amnésia Dissociativa é psicogênica (ligada a estresse/trauma), afeta memória autobiográfica relevante e não se explica por lesão neurológica, substâncias ou esquecimento habitual."
+  },
+  {
+    id: 41,
+    modulo: "Módulo 7: Transtornos Dissociativos e Transtornos Alimentares",
+    nivel: "Médio",
+    enunciado: "Qual diferença clínica central distingue a Anorexia Nervosa da Bulimia Nervosa?",
+    opcoes: [
+      "Na Anorexia Nervosa não há distorção da imagem corporal, presente apenas na Bulimia.",
+      "Na Anorexia Nervosa ocorre restrição energética levando a peso corporal significativamente baixo; na Bulimia Nervosa predominam episódios recorrentes de compulsão seguidos de comportamentos compensatórios inapropriados, geralmente sem peso significativamente baixo.",
+      "A Bulimia Nervosa apresenta ausência de medo de engordar ou preocupação com forma corporal.",
+      "A Anorexia Nervosa nunca envolve episódios de purgação."
+    ],
+    correta: 1,
+    explicacao: "Correta: O peso significativamente baixo decorrente de restrição energética diferencia a Anorexia (que pode ser restritiva ou compulsiva/purgativa) da Bulimia, na qual o peso costuma estar na faixa normal ou acima."
+  },
+  {
+    id: 42,
+    modulo: "Módulo 7: Transtornos Dissociativos e Transtornos Alimentares",
+    nivel: "Fácil",
+    enunciado: "O Transtorno de Compulsão Alimentar (TCA) diferencia-se da Bulimia Nervosa principalmente porque no TCA:",
+    opcoes: [
+      "Não existem episódios de ingestão excessiva com sensação de perda de controle.",
+      "O paciente apresenta obrigatoriamente desnutrição grave e amenorreia.",
+      "Não há associação regular dos episódios compulsivos com comportamentos compensatórios inapropriados (como vômitos autoinduzidos, laxantes ou jejum extremo).",
+      "Os episódios não provocam sofrimento psíquico ou culpa."
+    ],
+    correta: 2,
+    explicacao: "Correta: No TCA ocorrem episódios recorrentes de compulsão alimentar acompanhados de sofrimento marcante, sem o uso recorrente de métodos compensatórios típicos da Bulimia Nervosa."
+  },
+
+  // ===================== MÓDULO 8 =====================
+  {
+    id: 43,
+    modulo: "Módulo 8: Transtornos de Personalidade (Grupos A, B e C)",
+    nivel: "Fácil",
+    enunciado: "Segundo os critérios diagnósticos gerais do DSM-5-TR, um Transtorno de Personalidade caracteriza-se por:",
+    opcoes: [
+      "Alteração passageira do humor desencadeada por estressor agudo recente, com duração inferior a duas semanas.",
+      "Padrão persistente, inflexível e invasivo de experiência interna e comportamento que se desvia das expectativas culturais, inicia-se na adolescência ou início da vida adulta, é estável ao longo do tempo e gera sofrimento ou prejuízo significativo.",
+      "Episódios breves de perda de memória após uso de substâncias psicoativas.",
+      "Qualquer traço de personalidade introvertido ou expansivo observado na infância."
+    ],
+    correta: 1,
+    explicacao: "Correta: Transtornos de Personalidade são padrões crônicos, rígidos e generalizados (cognição, afetividade, funcionamento interpessoal e controle de impulsos) com impacto funcional relevante."
+  },
+  {
+    id: 44,
+    modulo: "Módulo 8: Transtornos de Personalidade (Grupos A, B e C)",
+    nivel: "Médio",
+    enunciado: "No Grupo A (Excêntricos/Estranhos) dos Transtornos de Personalidade, qual correspondência está correta?",
+    opcoes: [
+      "Paranoide: busca excessiva de atenção; Esquizoide: grandiosidade; Esquizotípico: medo de abandono.",
+      "Paranoide: desconfiança e suspeita difusa dos outros; Esquizoide: distanciamento das relações sociais e expressão emocional restrita; Esquizotípico: desconforto agudo em relações íntimas com distorções cognitivo-perceptivas e excentricidades.",
+      "Paranoide: perfeccionismo rígido; Esquizoide: impulsividade severa; Esquizotípico: dependência extrema.",
+      "Todos os transtornos do Grupo A apresentam alucinações auditivas contínuas por mais de 6 meses."
+    ],
+    correta: 1,
+    explicacao: "Correta: O Cluster A agrupa Paranoide (desconfiança), Esquizoide (desinteresse e distanciamento afetivo-social) e Esquizotípico (crenças bizarras, distorções perceptivas e comportamento excêntrico)."
+  },
+  {
+    id: 45,
+    modulo: "Módulo 8: Transtornos de Personalidade (Grupos A, B e C)",
+    nivel: "Médio",
+    enunciado: "Um padrão difuso de instabilidade nas relações interpessoais, na autoimagem e nos afetos, acompanhado de impulsividade acentuada, medo intenso de abandono real ou imaginado e sentimento crônico de vazio, descreve o Transtorno de Personalidade:",
+    opcoes: [
+      "Obsessivo-Compulsiva (Grupo C).",
+      "Esquizoide (Grupo A).",
+      "Borderline (Grupo B).",
+      "Dependente (Grupo C)."
+    ],
+    correta: 2,
+    explicacao: "Correta: O Transtorno de Personalidade Borderline (Cluster B) é marcado por instabilidade afetiva e relacional, impulsividade, esforços frenéticos para evitar abandono e vazio crônico."
+  },
+  {
+    id: 46,
+    modulo: "Módulo 8: Transtornos de Personalidade (Grupos A, B e C)",
+    nivel: "Médio",
+    enunciado: "Sobre os demais transtornos do Grupo B (Dramáticos/Emotivos), assinale a associação correta:",
+    opcoes: [
+      "Antissocial: violação persistente dos direitos alheios e ausência de remorso (diagnosticável a partir dos 18 anos com evidência de Transtorno da Conduta antes dos 15); Narcisista: grandiosidade e necessidade de admiração; Histriônico: emocionalidade excessiva e busca constante de atenção.",
+      "Antissocial: timidez extrema por medo de crítica; Narcisista: submissão absoluta; Histriônico: frieza afetiva e isolamento voluntário.",
+      "Antissocial: pode ser diagnosticado formalmente aos 10 anos de idade.",
+      "Narcisista: caracteriza-se por empatia elevada e desinteresse por reconhecimento."
+    ],
+    correta: 0,
+    explicacao: "Correta: O Cluster B engloba Antissocial (desrespeito sistemático a normas e direitos), Borderline (instabilidade), Histriônico (teatralidade/busca de atenção) e Narcisista (grandiosidade e déficit de empatia)."
+  },
+  {
+    id: 47,
+    modulo: "Módulo 8: Transtornos de Personalidade (Grupos A, B e C)",
+    nivel: "Médio",
+    enunciado: "No Grupo C (Ansiosos/Temerosos), o que diferencia o Transtorno de Personalidade Evitativa do Transtorno de Personalidade Esquizoide (Grupo A)?",
+    opcoes: [
+      "Ambos desejam igualmente o isolamento absoluto e não sofrem com a solidão.",
+      "Na Evitativa há desejo de vínculo social, mas o sujeito se retrai por medo intenso de crítica, inadequação e rejeição; na Esquizoide há desinteresse genuíno por relações íntimas.",
+      "A Evitativa envolve desrespeito a leis e agressividade física recorrente.",
+      "A Esquizoide é marcada por necessidade submissa de ser cuidado por terceiros."
+    ],
+    correta: 1,
+    explicacao: "Correta: O critério diferencial central é motivacional: o evitativo sofre com a solidão e anseia por aceitação (bloqueado pelo medo da rejeição), enquanto o esquizoide é indiferente a vínculos e elogios/críticas."
+  },
+  {
+    id: 48,
+    modulo: "Módulo 8: Transtornos de Personalidade (Grupos A, B e C)",
+    nivel: "Difícil",
+    enunciado: "Sobre o Transtorno de Personalidade Obsessivo-Compulsiva (TPOC) e o manejo clínico dos Transtornos de Personalidade, assinale a alternativa correta:",
+    opcoes: [
+      "O TPOC é idêntico ao TOC, pois ambos exigem obsessões intrusivas e rituais compulsivos egodistônicos.",
+      "O TPOC caracteriza-se por padrão rígido de perfeccionismo, controle e ordem geralmente egossintônico (sem obsessões/compulsões verdadeiras do TOC); o manejo clínico dos TPs exige aliança terapêutica sólida, limites claros e postura ética não estigmatizante.",
+      "Transtornos de Personalidade não respondem a psicoterapia e devem ser tratados apenas com sedação contínua.",
+      "O diagnóstico de Transtorno de Personalidade autoriza o terapeuta a rotular o paciente como intratável."
+    ],
+    correta: 1,
+    explicacao: "Correta: No TPOC o perfeccionismo e o controle tendem a ser vividos como corretos/egossintônicos (diferente das obsessões egodistônicas do TOC). O manejo terapêutico demanda vínculo consistente, manejo técnico de limites e ética contra a estigmatização."
+  }
+];
