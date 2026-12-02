@@ -67,11 +67,7 @@ window.syncAuthenticatedUser = async function(supaUser) {
         maxStreakDays: 0,
         lastStudyDateISO: null,
         claimedAchievementTiers: {},
-        courseStats: {
-          psicofarmacologia: { readCount: 0, quizCorrect: 0, flashcardsDone: 0, simuladoDone: 0 },
-          epidemiologia: { readCount: 0, quizCorrect: 0, flashcardsDone: 0, simuladoDone: 0 },
-          psicopatologia: { readCount: 0, quizCorrect: 0, flashcardsDone: 0, simuladoDone: 0 }
-        }
+        courseStats: Object.fromEntries(Object.keys(window.CATALOG_COURSES || {}).map(id => [id, { readCount: 0, quizCorrect: 0, flashcardsDone: 0, simuladoDone: 0 }]))
       },
       avatar: {
         skinTone: '#f9d4b8',

@@ -7,7 +7,7 @@ window.ADMIN_EMAIL = 'rphsaraiva@gmail.com';
 window.SEASON_CONFIG = {
   id: 'provas_finais',
   title: 'Temporada: Provas de Final de Semestre',
-  subtitle: '9 disciplinas completas organizadas em blocos de revisão, quizzes, flashcards e simulados.'
+  subtitle: '10 disciplinas completas organizadas em blocos de revisão, quizzes, flashcards e simulados.'
 };
 
 window.CATALOG_COURSES = {
@@ -136,6 +136,20 @@ window.CATALOG_COURSES = {
     totalStages: 21,
     dtPath: 'cursos/processos_basicos/dt_processos_basicos.js',
     qPath: 'cursos/processos_basicos/q_processos_basicos.js'
+  },
+  conhecimentos_gerais: {
+    id: 'conhecimentos_gerais',
+    season: 'provas_finais',
+    title: 'Conhecimentos Gerais e Atualidades',
+    icon: '🌍',
+    accentBg: 'from-amber-500/25 to-orange-600/20',
+    accentBorder: 'border-amber-500/40',
+    badgeColor: 'text-amber-300 bg-amber-500/20',
+    category: 'Atualidades',
+    totalModules: 6,
+    totalStages: 25,
+    dtPath: 'cursos/conhecimentos_gerais/dt_conhecimentos_gerais.js',
+    qPath: 'cursos/conhecimentos_gerais/q_conhecimentos_gerais.js'
   }
 };
 
@@ -199,7 +213,8 @@ function createDefaultStats() {
       psicofarmacologia: { readCount: 0, quizCorrect: 0, flashcardsDone: 0, simuladoDone: 0 },
       avaliacao_personalidade: { readCount: 0, quizCorrect: 0, flashcardsDone: 0, simuladoDone: 0 },
       teorias_psicoterapicas: { readCount: 0, quizCorrect: 0, flashcardsDone: 0, simuladoDone: 0 },
-      processos_basicos: { readCount: 0, quizCorrect: 0, flashcardsDone: 0, simuladoDone: 0 }
+      processos_basicos: { readCount: 0, quizCorrect: 0, flashcardsDone: 0, simuladoDone: 0 },
+      conhecimentos_gerais: { readCount: 0, quizCorrect: 0, flashcardsDone: 0, simuladoDone: 0 }
     }
   };
 }
