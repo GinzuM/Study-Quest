@@ -57,6 +57,19 @@ window.DT_MODULES = [
         ],
         "exemplo": "Ao receber a queixa de que um aluno 'não para quieto', o psicólogo observa a aula, conversa com a professora, escuta a criança e a família e nota que o estudante não enxerga bem o quadro, propondo mudança de lugar e avaliação oftalmológica antes de qualquer rótulo.",
         "alerta": "Na prática escolar, atender emergências o tempo todo ('apagar incêndios') impede o trabalho preventivo; planejar ações coletivas é fundamental."
+      },
+      {
+        "subtopico": "1.5 Higienismo (Durval Marcondes), Poder Disciplinar, Biopoder e Biopolítica",
+        "resumo": "Analisa a entrada histórica do higienismo na escola paulista com Durval Marcondes e os conceitos foucaultianos de poder disciplinar, panoptismo, biopoder e biopolítica na educação.",
+        "explicacao": "A constituição histórica da Psicologia Escolar no Brasil teve um marco decisivo entre o final dos anos 1920 e a década de 1930 em São Paulo, quando o médico psiquiatra e psicanalista <strong>Durval Marcondes</strong> estruturou o <strong>Serviço de Higiene Mental Escolar</strong>. Inserido no contexto do <strong>movimento higienista</strong>, o projeto buscava substituir práticas autoritárias baseadas em castigos físicos por intervenções consideradas científicas. Contudo, ao focar no monitoramento de supostas 'anormalidades' e desadaptações comportamentais dos alunos, consolidou efeitos duradouros: a <strong>individualização</strong> dos problemas escolares na personalidade do estudante e a <strong>culpabilização das famílias</strong>.<br><br>Para analisar criticamente como a escola produz normas e sujeitos, a Psicologia Escolar contemporânea recorre a <strong>Michel Foucault</strong>:<br>• <strong>Relações de Poder e Regimes de Verdade:</strong> O poder não é uma coisa que alguém 'possui', mas algo que <strong>circula e se exerce</strong> nas práticas cotidianas. Todo saber produz efeitos de poder e regimes de verdade que definem o que é considerado 'normal' ou 'aluno-problema'.<br>• <strong>Poder Soberano vs. Poder Disciplinar:</strong> Enquanto o poder soberano é aberto, centralizado e atua pelo interdito/punição exemplar, o <strong>poder disciplinar</strong> é capilar, contínuo e produtivo — organiza espaços, tempos, filas, exames e notas. Inspirado no modelo do <strong>Panóptico</strong> (Jeremy Bentham), gera a sensação de vigilância constante, fazendo o sujeito internalizar o controle sobre o próprio corpo e conduta.<br>• <strong>Biopoder e Biopolítica:</strong> O <strong>biopoder</strong> articula o disciplinamento dos corpos individuais com a <strong>biopolítica</strong> — estratégias políticas apoiadas no discurso médico-científico para gerir estatisticamente a vida das populações (saúde, normalidade, reprodução e desempenho). Na escola, a hegemonia desse discurso sustenta a <strong>biologização e medicalização</strong>, reduzindo conflitos pedagógicos e institucionais a supostos déficits cerebrais individuais.",
+        "pontosChave": [
+          "Durval Marcondes inaugurou o Serviço de Higiene Mental Escolar em SP (anos 1920–1930), dentro do movimento higienista.",
+          "Para Foucault, o poder não é possuído, mas exercido de forma capilar, articulado a saberes e regimes de verdade.",
+          "O poder disciplinar (panoptismo) atua pela vigilância contínua, exames e internalização da norma, diferente do poder soberano.",
+          "Biopoder e biopolítica explicam como o discurso médico-estatístico governa a vida escolar e impulsiona a medicalização."
+        ],
+        "exemplo": "Quando uma escola adota fichas de triagem padronizadas para rotular qualquer criança inquieta como portadora de transtorno neurológico — sem rever a organização rígida das aulas, a superlotação ou o vínculo pedagógico — reproduz a lógica do poder disciplinar e do biopoder descrita por Foucault.",
+        "alerta": "Pegadinha de prova: Não afirmar que, para Foucault, o poder é 'apenas repressivo e concentrado nas mãos do diretor'. No pensamento foucaultiano, o poder disciplinar também é produtivo (induz, incita, classifica e produz subjetividades) e circula em toda a rede institucional."
       }
     ],
     "flashcards": [
@@ -91,6 +104,22 @@ window.DT_MODULES = [
       {
         "frente": "Cite três frentes práticas de atuação do psicólogo escolar no cotidiano institucional.",
         "verso": "Formação continuada e escuta de professores, mediação da relação família-escola e construção coletiva do Projeto Político-Pedagógico (PPP)."
+      },
+      {
+        "frente": "Qual foi o papel histórico de Durval Marcondes na Psicologia Escolar em São Paulo?",
+        "verso": "Entre o final dos anos 1920 e a década de 1930, inaugurou o Serviço de Higiene Mental Escolar em SP, sob influência do movimento higienista, voltado a avaliar e adaptar comportamentos infantis — prática que deixou marcas de individualização do aluno e culpabilização familiar."
+      },
+      {
+        "frente": "Qual a diferença entre Poder Soberano e Poder Disciplinar segundo Michel Foucault?",
+        "verso": "O poder soberano é visível, centralizado e atua pelo proibido/punição exemplar; o poder disciplinar é capilar e contínuo, atuando por vigilância, exames e normalização até que o próprio sujeito internalize o controle."
+      },
+      {
+        "frente": "O que representa o Panoptismo (Foucault/Bentham) no contexto escolar?",
+        "verso": "O efeito de vigilância constante e visibilidade permanente (disposição das carteiras, provas, registros e observação contínua) que leva o sujeito a internalizar o agente fiscalizador e autopoliciar sua conduta."
+      },
+      {
+        "frente": "Como Biopoder e Biopolítica se relacionam com a medicalização da educação?",
+        "verso": "Biopoder e biopolítica descrevem a gestão político-científica da vida e das populações pelo discurso médico-estatístico; na escola, favorecem a biologização de dificuldades pedagógicas, reduzindo conflitos sociais e institucionais a déficits orgânicos individuais."
       }
     ]
   },

@@ -418,5 +418,61 @@ window.QUESTIONS_DB = [
     ],
     "correta": 1,
     "explicacao": "Na Res. CFP 06/2019, o Relatório Psicológico comunica a atuação em intervenções/acompanhamentos, enquanto o Laudo Psicológico é o documento resultante especificamente de um processo de Avaliação Psicológica."
+  },
+  {
+    "modulo": "Módulo 2: Código de Ética Profissional do Psicólogo",
+    "nivel": "Fácil",
+    "enunciado": "De acordo com o Art. 5º do Código de Ética Profissional do Psicólogo (Resolução CFP nº 010/2005), acerca da participação em greves ou paralisações, é correto afirmar que o psicólogo:",
+    "opcoes": [
+      "Está terminantemente proibido de participar de qualquer greve ou movimento sindical.",
+      "Pode participar de greves ou paralisações, desde que garanta que as atividades de emergência não sejam interrompidas e comunique previamente os usuários atingidos.",
+      "Pode paralisar inclusive atendimentos de emergência sem aviso prévio, desde que informe o CRP após o término da greve.",
+      "Só pode aderir a paralisações se obtiver autorização judicial individual de cada paciente."
+    ],
+    "correta": 1,
+    "explicacao": "Correta: O Art. 5º assegura a participação em greves condicionada a dois deveres cumulativos: manutenção das atividades de emergência e prévia comunicação aos usuários ou beneficiários.",
+    "id": 31
+  },
+  {
+    "modulo": "Módulo 2: Código de Ética Profissional do Psicólogo",
+    "nivel": "Intermediário",
+    "enunciado": "Conforme o Art. 7º do Código de Ética Profissional do Psicólogo, em qual das situações abaixo o psicólogo NÃO está autorizado a intervir na prestação de serviços efetuada por outro colega?",
+    "opcoes": [
+      "A pedido expresso do profissional responsável pelo serviço.",
+      "Em caso de emergência ou risco ao usuário, dando imediata ciência ao profissional responsável.",
+      "Por iniciativa própria, ao discordar da abordagem teórica do colega, sem que haja emergência, pedido do profissional ou interrupção definitiva informada pelas partes.",
+      "Quando se tratar de trabalho multiprofissional e a intervenção fizer parte da metodologia adotada."
+    ],
+    "correta": 2,
+    "explicacao": "Correta: Discordância teórica isolada não autoriza intervir em atendimento de outro profissional. O Art. 7º prevê apenas quatro exceções: pedido do responsável, emergência/risco (com ciência imediata), interrupção definitiva expressamente informada ou metodologia multiprofissional.",
+    "id": 32
+  },
+  {
+    "modulo": "Módulo 2: Código de Ética Profissional do Psicólogo",
+    "nivel": "Intermediário",
+    "enunciado": "Em caso de extinção de um serviço de Psicologia ou encerramento definitivo das atividades, qual procedimento o Art. 15 do Código de Ética estabelece quanto aos arquivos confidenciais dos usuários?",
+    "opcoes": [
+      "Entregar os prontuários psicológicos completos ao setor administrativo ou jurídico da empresa para arquivamento aberto.",
+      "Publicar os registros anonimizados em site público para que os próprios pacientes façam o download.",
+      "Zelar pelo sigilo e definir o destino dos arquivos confidenciais junto ao Conselho Regional de Psicologia (CRP).",
+      "Destruir imediatamente todos os documentos no dia do encerramento, sem comunicação ao CRP."
+    ],
+    "correta": 2,
+    "explicacao": "Correta: Segundo o Art. 15 do CEPP, o psicólogo deve zelar pelos arquivos confidenciais; em demissão/exoneração, repassa ou lacra ao psicólogo substituto, e em caso de extinção do serviço, o destino é decidido junto ao CRP.",
+    "id": 33
+  },
+  {
+    "modulo": "Módulo 2: Código de Ética Profissional do Psicólogo",
+    "nivel": "Fácil",
+    "enunciado": "Na perspectiva ética da clínica discutida por Contardo Calligaris em 'Cartas a um Jovem Terapeuta', quando o psicoterapeuta deve encaminhar um paciente a outro profissional?",
+    "opcoes": [
+      "Apenas quando o paciente atingir total dependência emocional em relação ao terapeuta.",
+      "Quando houver envolvimento pessoal incompatível com a clínica, julgamento moral que impeça a escuta profissional ou inadequação técnica/teórica para conduzir aquele caso.",
+      "Sempre que o paciente discordar de uma interpretação feita na primeira sessão.",
+      "Nunca, pois encaminhar um paciente representa violação automática do sigilo profissional."
+    ],
+    "correta": 1,
+    "explicacao": "Correta: Para Calligaris, a psicoterapia visa a autonomia do sujeito (nunca a dependência); se motivos pessoais, barreiras morais ou limites técnicos comprometerem o atendimento, encaminhar a outro profissional qualificado é a conduta ética adequada.",
+    "id": 34
   }
 ];

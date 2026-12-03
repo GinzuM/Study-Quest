@@ -446,5 +446,61 @@ window.QUESTIONS_DB = [
     ],
     "correta": 1,
     "explicacao": "A OQE parte do princípio de que a queixa escolar nasce em uma rede de relações; por isso inclui a criança, os familiares e os profissionais da escola na construção de saídas concretas."
+  },
+  {
+    "modulo": "Módulo 1: Fundamentos e Atuação em Psicologia Escolar e Educacional",
+    "nivel": "Intermediário",
+    "enunciado": "Sobre a atuação histórica de Durval Marcondes na educação pública paulista entre o final dos anos 1920 e a década de 1930, assinale a alternativa correta:",
+    "opcoes": [
+      "Ele extinguiu todos os serviços médicos nas escolas e implantou a Orientação à Queixa Escolar crítica nos anos 1930.",
+      "Ligado ao movimento higienista, estruturou o Serviço de Higiene Mental Escolar em São Paulo, buscando substituir castigos físicos por controle científico, mas reforçando práticas de normalização, individualização dos problemas e culpabilização das famílias.",
+      "Defendeu que o psicólogo escolar não deveria observar crianças, limitando-se à administração financeira da escola.",
+      "Criou a Lei nº 13.935/2019 que regulamentou psicólogos e assistentes sociais na rede pública."
+    ],
+    "correta": 1,
+    "explicacao": "Correta: Durval Marcondes inaugurou o Serviço de Higiene Mental Escolar em SP no bojo do higienismo; embora contraposto à moral punitiva tradicional, o modelo favoreceu a normatização e a individualização das dificuldades escolares.",
+    "id": 33
+  },
+  {
+    "modulo": "Módulo 1: Fundamentos e Atuação em Psicologia Escolar e Educacional",
+    "nivel": "Intermediário",
+    "enunciado": "Na análise de Michel Foucault aplicada às instituições escolares, qual alternativa expressa corretamente a diferença entre poder soberano e poder disciplinar?",
+    "opcoes": [
+      "O poder disciplinar existe apenas nas monarquias absolutistas, enquanto o poder soberano é exclusivo das escolas contemporâneas.",
+      "O poder soberano atua de forma visível e centralizada pela proibição e castigo exemplar, enquanto o poder disciplinar opera de maneira capilar, por meio de vigilância, exames, organização do tempo/espaço e internalização da norma.",
+      "Para Foucault, o poder disciplinar é um bem material possuído exclusivamente pelos professores e nunca circula entre outros agentes.",
+      "O poder disciplinar rejeita qualquer uso de exames, avaliações ou registros sobre o desempenho dos alunos."
+    ],
+    "correta": 1,
+    "explicacao": "Correta: Foucault demonstra que o poder disciplinar substitui o espetáculo punitivo soberano por técnicas contínuas de vigilância, classificação e exame que moldam subjetividades e corpos.",
+    "id": 34
+  },
+  {
+    "modulo": "Módulo 1: Fundamentos e Atuação em Psicologia Escolar e Educacional",
+    "nivel": "Fácil",
+    "enunciado": "O conceito de panoptismo, retomado por Michel Foucault a partir do modelo arquitetônico de Jeremy Bentham, caracteriza-se principalmente por:",
+    "opcoes": [
+      "Garantir a ausência completa de qualquer tipo de avaliação ou norma no ambiente educacional.",
+      "Produzir a sensação de vigilância constante, levando o indivíduo a internalizar o olhar fiscalizador e exercer controle disciplinar sobre si mesmo.",
+      "Impedir que instituições utilizem registros escritos sobre o comportamento dos sujeitos.",
+      "Restringir-se exclusivamente à arquitetura de museus, sem relação com escolas ou prisões."
+    ],
+    "correta": 1,
+    "explicacao": "Correta: No panoptismo, a possibilidade permanente de estar sendo observado transfere o controle externo para o interior do próprio sujeito, consolidando a autodisciplina.",
+    "id": 35
+  },
+  {
+    "modulo": "Módulo 1: Fundamentos e Atuação em Psicologia Escolar e Educacional",
+    "nivel": "Difícil",
+    "enunciado": "De que maneira os conceitos de biopoder e biopolítica (Foucault) ajudam a Psicologia Escolar Crítica a compreender a medicalização da educação?",
+    "opcoes": [
+      "Mostram que o discurso médico-estatístico atua na gestão política da vida e das populações, legitimando a redução de problemas pedagógicos e sociais complexos a supostos déficits neurobiológicos individuais.",
+      "Comprovam que toda dificuldade de alfabetização tem origem exclusivamente genética e deve ser resolvida por medicação.",
+      "Defendem que o Estado não tem responsabilidade sobre a oferta de educação pública de qualidade.",
+      "Demonstram que o funcionamento cerebral elimina qualquer influência simbólica, cultural ou relacional na aprendizagem."
+    ],
+    "correta": 0,
+    "explicacao": "Correta: Biopoder e biopolítica evidenciam como saberes médico-biológicos são mobilizados para gerir populações e normatizar comportamentos, eclipsando a dimensão simbólica, pedagógica e social do aprender.",
+    "id": 36
   }
 ];

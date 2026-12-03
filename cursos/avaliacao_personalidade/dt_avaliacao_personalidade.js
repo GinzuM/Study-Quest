@@ -57,6 +57,19 @@ window.DT_MODULES = [
         ],
         "exemplo": "Na devolutiva de uma avaliação de personalidade infantil, o psicólogo conversa primeiro com os pais sobre as potencialidades e necessidades da criança e faz também uma devolutiva lúdica adequada à idade para a própria criança.",
         "alerta": "Nunca encerre uma avaliação psicológica apenas entregando um envelope lacrado sem oferecer entrevista devolutiva ao avaliado."
+      },
+      {
+        "subtopico": "1.5 Psicodiagnóstico, Entrevista Psicológica (Bleger) e Avaliação Cognitiva",
+        "resumo": "Diferencia psicodiagnóstico clínico de avaliação psicológica ampla, sistematiza a entrevista psicológica segundo José Bleger e apresenta os modelos fatoriais de inteligência (Spearman e Cattell).",
+        "explicacao": "No campo histórico e técnico da avaliação, é essencial distinguir <strong>Psicodiagnóstico</strong> de <strong>Avaliação Psicológica</strong>. Enquanto a Avaliação Psicológica é o conceito amplo aplicável a diversos contextos (organizacional, escolar, jurídico, trânsito e clínico), o <strong>Psicodiagnóstico</strong> (tradição clínica associada a <strong>Lightner Witmer</strong> e ao impulso nosológico de <strong>Emil Kraepelin</strong>) é um processo científico, <strong>limitado no tempo</strong>, voltado a fins clínicos: investigar forças e fraquezas do funcionamento psíquico e levantar hipóteses sobre a existência ou não de psicopatologia.<br><br>No método clínico, <strong>José Bleger</strong> define a <strong>Entrevista Psicológica</strong> como um campo dinâmico de interação entre entrevistador e entrevistado, distinguindo três termos frequentemente confundidos:<br>• <strong>Consulta:</strong> solicitação de assistência técnica ou profissional, que pode incluir a entrevista como um de seus procedimentos.<br>• <strong>Anamnese:</strong> compilação sistemática de dados preestabelecidos sobre a história clínica e pessoal.<br>• <strong>Entrevista Psicológica:</strong> estudo do comportamento total do sujeito no curso da relação, investigando tanto queixas manifestas quanto conteúdos latentes. Pode ser <strong>aberta</strong> (o entrevistado configura o campo livremente segundo sua estrutura psíquica) ou <strong>fechada</strong> (roteiro padronizado que facilita comparação sistemática).<br><br>Na tradição psicométrica da <strong>avaliação cognitiva e da inteligência</strong>, destacam-se os pioneiros <strong>Francis Galton</strong> (diferenças individuais), <strong>Alfred Binet</strong> (escalas intelectuais ligadas à avaliação pedagógica) e <strong>James McKeen Cattell</strong> (testes mentais). Com a <strong>análise fatorial</strong>, surgiram modelos estruturais decisivos: a <strong>Teoria Bifatorial de Spearman</strong> (fator geral <em>g</em> + fatores específicos <em>s</em>) e a divisão proposta por <strong>Raymond Cattell</strong> (base do modelo CHC) entre <strong>Inteligência Fluida (G<sub>f</sub>)</strong> — raciocínio lógico diante de problemas novos, menos dependente de escolarização e mais sensível a fatores neurobiológicos — e <strong>Inteligência Cristalizada (G<sub>c</sub>)</strong> — conhecimentos, vocabulário e habilidades consolidados pela cultura e experiência, que tendem a se manter ou crescer ao longo da vida.",
+        "pontosChave": [
+          "Psicodiagnóstico é uma modalidade clínica e limitada no tempo dentro do campo mais amplo da Avaliação Psicológica.",
+          "Para José Bleger: Consulta ≠ Anamnese ≠ Entrevista Psicológica (que investiga o comportamento total na relação).",
+          "Entrevista aberta prioriza a configuração livre do campo pelo sujeito; entrevista fechada favorece padronização e comparação.",
+          "Inteligência Fluida (Gf) envolve raciocínio abstrato frente ao novo; Inteligência Cristalizada (Gc) expressa conhecimento acumulado pela cultura e aprendizagem."
+        ],
+        "exemplo": "Ao avaliar um jovem com queda súbita no rendimento acadêmico, o psicólogo realiza uma entrevista psicológica aberta (para observar sua dinâmica relacional e conteúdos latentes), aplica anamnese estruturada e utiliza instrumentos cognitivos que distinguem se a dificuldade está no raciocínio fluido (Gf) ou em lacunas de repertório escolar cristalizado (Gc).",
+        "alerta": "Pegadinha clássica: Não confundir anamnese com entrevista psicológica (segundo Bleger, a anamnese foca na coleta de dados preestabelecidos, enquanto a entrevista analisa a dinâmica total da relação) nem inverter Inteligência Fluida (Gf, raciocínio diante do novo) com Cristalizada (Gc, conhecimento adquirido)."
       }
     ],
     "flashcards": [
@@ -91,6 +104,22 @@ window.DT_MODULES = [
       {
         "frente": "Qual é a finalidade ética e técnica da entrevista devolutiva na avaliação psicológica?",
         "verso": "Comunicar ao avaliado ou responsáveis, em linguagem acessível e respeitosa, os resultados, hipóteses e encaminhamentos, promovendo compreensão e autonomia."
+      },
+      {
+        "frente": "Qual a diferença entre Psicodiagnóstico e Avaliação Psicológica ampla?",
+        "verso": "Avaliação Psicológica é o conceito amplo aplicável a vários contextos (escolar, jurídico, organizacional, clínico); Psicodiagnóstico é uma modalidade clínica específica, limitada no tempo, focada em investigar forças, fraquezas e hipóteses psicopatológicas."
+      },
+      {
+        "frente": "Segundo José Bleger, como se diferenciam Consulta, Anamnese e Entrevista Psicológica?",
+        "verso": "Consulta é a solicitação de assistência técnica; Anamnese é a compilação de dados preestabelecidos sobre a história do sujeito; Entrevista Psicológica é a investigação do comportamento total do sujeito no campo dinâmico da relação com o profissional."
+      },
+      {
+        "frente": "Qual a diferença entre entrevista psicológica aberta e fechada segundo Bleger?",
+        "verso": "Na entrevista aberta, o entrevistador mantém flexibilidade para que o sujeito configure o campo segundo sua estrutura psicológica particular; na fechada, o roteiro padronizado permite comparação sistemática dos dados."
+      },
+      {
+        "frente": "Como Raymond Cattell diferencia Inteligência Fluida (Gf) de Inteligência Cristalizada (Gc)?",
+        "verso": "Inteligência Fluida (Gf) é a capacidade de raciocínio lógico diante de problemas novos, menos dependente de escolarização e mais sensível a fatores neurobiológicos; Inteligência Cristalizada (Gc) resulta do investimento da Gf em aprendizagens culturais e tende a se ampliar com a experiência."
       }
     ]
   },

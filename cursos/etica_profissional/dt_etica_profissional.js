@@ -160,6 +160,19 @@ window.DT_MODULES = [
         ],
         "exemplo": "Um adolescente revela em sessão um plano concreto e imediato de suicídio; o psicólogo avalia o risco iminente à vida, informa ao paciente a necessidade de proteção e aciona os responsáveis apenas com os dados necessários para garantir segurança (busca do menor prejuízo).",
         "alerta": "Pegadinha de prova: O sigilo profissional NÃO é absoluto; o Art. 10º prevê a possibilidade de quebra quando há conflito com os Princípios Fundamentais, sempre guiada pelo critério do menor prejuízo."
+      },
+      {
+        "subtopico": "2.5 Greves (Art. 5º), Intervenção em Serviço de Outro Profissional (Art. 7º), Arquivos (Art. 15) e Ética Clínica (Calligaris)",
+        "resumo": "Detalha regras práticas de alto índice de cobrança no Código de Ética (Arts. 5º, 7º e 15) e os dilemas éticos da prática clínica discutidos por Contardo Calligaris.",
+        "explicacao": "Além dos deveres gerais e do sigilo, o <strong>Código de Ética Profissional do Psicólogo (Res. CFP 010/2005)</strong> estabelece regras objetivas para situações delicadas do cotidiano profissional:<br><br><strong>• Greves e Paralisações (Art. 5º):</strong> O psicólogo tem direito de participar de greves ou paralisações, mas <strong>deve garantir duas condições obrigatórias</strong>: (1) que as <strong>atividades de emergência não sejam interrompidas</strong> e (2) que haja <strong>prévia comunicação</strong> da paralisação aos usuários ou beneficiários dos serviços atingidos.<br><strong>• Intervenção em Serviço de Outro Profissional (Art. 7º):</strong> Em regra, o psicólogo <strong>não intervirá</strong> na prestação de serviços psicológicos que estejam sendo efetuados por outro profissional, <strong>exceto em 4 hipóteses</strong>: (a) a pedido do profissional responsável pelo serviço; (b) em caso de emergência ou risco ao beneficiário/usuário, dando imediata ciência ao profissional; (c) quando informado expressamente, por qualquer uma das partes, da interrupção voluntária e definitiva do serviço; (d) quando se tratar de trabalho multiprofissional e a intervenção fizer parte da metodologia adotada.<br><strong>• Destino de Arquivos Confidenciais (Art. 15):</strong> Em caso de interrupção do trabalho (demissão/exoneração), o psicólogo deve repassar os arquivos confidenciais ao psicólogo substituto ou lacrá-los para posterior utilização por este; no caso de <strong>extinção do serviço</strong> ou encerramento das atividades, o destino dos arquivos confidenciais deve respeitar o sigilo e ser <strong>decidido junto ao Conselho Regional de Psicologia (CRP)</strong> (observando-se o prazo mínimo legal de guarda documental de 5 anos para prontuários, Res. CFP 01/2009).<br><br><strong>Ética Clínica em Contardo Calligaris (<em>Cartas a um Jovem Terapeuta</em>):</strong><br>• <strong>Autonomia vs. Dependência:</strong> Nenhuma psicoterapia deve almejar a dependência do paciente nem colocar o terapeuta em um 'altar' de admiração pessoal; o objetivo é a autonomia do sujeito.<br>• <strong>Terapia Pessoal do Terapeuta:</strong> Passar pelo processo terapêutico permite reconhecer limites próprios, sustentar empatia qualificada e evitar que conflitos pessoais distorçam a escuta.<br>• <strong>Julgamento Moral e Encaminhamento:</strong> Embora todo ser humano julgue, o terapeuta deve suspender julgamentos moralistas na clínica; diante de rejeição moral insuperável, envolvimento pessoal ou inadequação do referencial teórico ao caso, a conduta ética é <strong>encaminhar o paciente</strong> a outro profissional qualificado.",
+        "pontosChave": [
+          "Art. 5º (Greves): permitidas desde que garantidas as atividades de emergência e a comunicação prévia aos usuários.",
+          "Art. 7º (Serviço de outro psicólogo): só pode intervir a pedido do responsável, em emergência/risco (com ciência imediata), após interrupção definitiva informada expressamente, ou em metodologia multiprofissional.",
+          "Art. 15 (Arquivos confidenciais): na saída, repassa ou lacra ao psicólogo substituto; na extinção do serviço, define o destino junto ao CRP.",
+          "Calligaris: não fomentar dependência, realizar terapia pessoal e encaminhar o paciente quando houver impedimento pessoal, rejeição moral ou inadequação técnica."
+        ],
+        "exemplo": "Uma psicóloga hospitalar decide aderir à paralisação da categoria: ela comunica previamente os pacientes com atendimentos eletivos agendados e integra a escala de plantão para garantir que atendimentos de emergência (como crises agudas e risco de suicídio) não sejam interrompidos, cumprindo integralmente o Art. 5º.",
+        "alerta": "Pegadinha clássica: O Código de Ética NÃO proíbe o psicólogo de fazer greve (Art. 5º), e na extinção de um serviço o psicólogo NÃO pode simplesmente entregar prontuários a gestores não psicólogos nem descartá-los livremente — deve preservar o sigilo e definir o destino junto ao CRP (Art. 15)."
       }
     ],
     "flashcards": [
@@ -202,6 +215,22 @@ window.DT_MODULES = [
       {
         "frente": "O psicólogo pode utilizar o preço do serviço como forma de propaganda ou induzir convicções políticas/religiosas?",
         "verso": "Não. O Art. 2º veda expressamente usar o preço como propaganda, induzir convicções políticas, filosóficas, morais ou religiosas e praticar concorrência desleal."
+      },
+      {
+        "frente": "Segundo o Art. 5º do Código de Ética, quais são as duas exigências para o psicólogo participar de greves ou paralisações?",
+        "verso": "Garantir que as atividades de emergência não sejam interrompidas e realizar prévia comunicação da paralisação aos usuários ou beneficiários atingidos."
+      },
+      {
+        "frente": "Quais são as 4 situações em que o psicólogo pode intervir em serviço prestado por outro psicólogo (Art. 7º do CEPP)?",
+        "verso": "1) A pedido do profissional responsável; 2) Em emergência ou risco ao usuário (dando imediata ciência ao profissional); 3) Quando informado expressamente, por qualquer das partes, da interrupção voluntária e definitiva do serviço; 4) Em trabalho multiprofissional cuja metodologia preveja a intervenção."
+      },
+      {
+        "frente": "O que o psicólogo deve fazer com arquivos confidenciais ao se desligar ou encerrar um serviço (Art. 15 do CEPP)?",
+        "verso": "Em demissão/exoneração, repassar o material ao psicólogo substituto ou lacrá-lo para este; na extinção do serviço, o destino dos arquivos confidenciais deve ser decidido junto ao Conselho Regional de Psicologia (CRP)."
+      },
+      {
+        "frente": "Segundo Contardo Calligaris (Cartas a um Jovem Terapeuta), qual deve ser a conduta do terapeuta se julgar moralmente inaceitáveis as ações de um paciente?",
+        "verso": "Reconhecer o próprio limite sem impor julgamento moralista ao paciente e, caso não consiga sustentar a escuta ética e imparcial, encaminhá-lo para outro profissional qualificado."
       }
     ]
   },

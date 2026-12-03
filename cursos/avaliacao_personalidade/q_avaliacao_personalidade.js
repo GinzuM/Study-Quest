@@ -446,5 +446,61 @@ window.QUESTIONS_DB = [
     ],
     "correta": 1,
     "explicacao": "Características gráficas e simbólicas variam conforme o desenvolvimento infantil; ignorar a faixa etária e o contexto leva a interpretações patologizantes equivocadas."
+  },
+  {
+    "modulo": "Módulo 1: Bases da Avaliação Psicológica, Visão Biopsicossocial e Ética",
+    "nivel": "Intermediário",
+    "enunciado": "Sobre a relação entre Avaliação Psicológica e Psicodiagnóstico, assinale a alternativa correta:",
+    "opcoes": [
+      "Psicodiagnóstico é um processo clínico, limitado no tempo, voltado a investigar forças, fraquezas e hipóteses sobre psicopatologia, constituindo um recorte dentro do campo mais amplo da Avaliação Psicológica.",
+      "Avaliação Psicológica restringe-se exclusivamente a hospitais psiquiátricos, enquanto Psicodiagnóstico é utilizado apenas em seleção de pessoal.",
+      "Psicodiagnóstico dispensa contrato prévio e estimativa de sessões, devendo durar por tempo indeterminado como uma análise clássica.",
+      "O termo Psicodiagnóstico foi criado pela Resolução CFP 31/2022 para substituir integralmente o uso de testes projetivos."
+    ],
+    "correta": 0,
+    "explicacao": "Correta: O Psicodiagnóstico possui finalidade clínica e duração limitada mediante contrato prévio, inserindo-se como uma das modalidades específicas do campo mais abrangente da Avaliação Psicológica.",
+    "id": 33
+  },
+  {
+    "modulo": "Módulo 1: Bases da Avaliação Psicológica, Visão Biopsicossocial e Ética",
+    "nivel": "Intermediário",
+    "enunciado": "De acordo com José Bleger, qual alternativa diferencia corretamente Anamnese de Entrevista Psicológica?",
+    "opcoes": [
+      "A Anamnese analisa apenas conteúdos inconscientes e sonhos, enquanto a Entrevista Psicológica coleta apenas dados demográficos.",
+      "A Anamnese tem como foco a compilação de dados preestabelecidos da história do sujeito, enquanto a Entrevista Psicológica investiga o comportamento total do indivíduo no campo dinâmico da relação.",
+      "Anamnese e Consulta são sinônimos exatos, não havendo qualquer papel técnico para a entrevista clínica.",
+      "Na Entrevista Psicológica, o psicólogo deve evitar observar aspectos emocionais e relacionais para não contaminar os dados."
+    ],
+    "correta": 1,
+    "explicacao": "Correta: Bleger distingue a anamnese (compilação sistemática de dados preestabelecidos) da entrevista psicológica, cuja riqueza está na observação do comportamento total do sujeito na interação viva com o entrevistador.",
+    "id": 34
+  },
+  {
+    "modulo": "Módulo 1: Bases da Avaliação Psicológica, Visão Biopsicossocial e Ética",
+    "nivel": "Fácil",
+    "enunciado": "Na concepção clássica de entrevista psicológica de José Bleger, qual é a principal característica da entrevista aberta?",
+    "opcoes": [
+      "Uso exclusivo de questionários de múltipla escolha que impedem relatos espontâneos.",
+      "Flexibilidade do entrevistador para permitir que o entrevistado configure o campo da entrevista segundo sua própria estrutura psicológica.",
+      "Realização obrigatória da sessão em ambiente público, sem garantia de sigilo.",
+      "Substituição do psicólogo por um roteiro automatizado de perguntas fechadas."
+    ],
+    "correta": 1,
+    "explicacao": "Correta: Para Bleger, a liberdade na entrevista aberta oferece flexibilidade suficiente para que o sujeito organize o campo segundo sua dinâmica singular, enquanto a entrevista fechada favorece a comparação padronizada de dados.",
+    "id": 35
+  },
+  {
+    "modulo": "Módulo 1: Bases da Avaliação Psicológica, Visão Biopsicossocial e Ética",
+    "nivel": "Difícil",
+    "enunciado": "Na avaliação cognitiva baseada na análise fatorial (modelo de Raymond Cattell), qual alternativa descreve corretamente Inteligência Fluida (Gf) e Inteligência Cristalizada (Gc)?",
+    "opcoes": [
+      "Gf refere-se exclusivamente ao vocabulário escolar adquirido na velhice, enquanto Gc mede apenas reflexos motores inatos.",
+      "Gf corresponde à capacidade de raciocínio diante de situações novas (menos dependente de instrução formal e mais vulnerável a lesões neurobiológicas), enquanto Gc expressa conhecimentos e habilidades consolidados pela aprendizagem e cultura.",
+      "Gf aumenta de forma ilimitada após lesões cerebrais graves, enquanto Gc desaparece ao final da adolescência.",
+      "Ambas negam a existência de correlação entre habilidades cognitivas, rejeitando totalmente o uso de análise fatorial."
+    ],
+    "correta": 1,
+    "explicacao": "Correta: Cattell desdobrou o fator geral em Inteligência Fluida (Gf, raciocínio abstrato e resolução de problemas novos, mais sensível a alterações neurobiológicas) e Inteligência Cristalizada (Gc, conhecimentos e habilidades consolidados pela cultura e experiência).",
+    "id": 36
   }
 ];
