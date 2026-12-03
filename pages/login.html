@@ -1,16 +1,82 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Doc's Lab</title>
+  <title>Study Lab Quest — Acesso</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='44' fill='%231e1b4b' stroke='%23090d16' stroke-width='3'/%3E%3Cpath d='M 16 74 C 12 56, 24 46, 50 46 C 76 46, 86 58, 82 76 C 78 88, 66 93, 50 93 C 30 93, 19 86, 16 74 Z' fill='%23141419' stroke='%23090d16' stroke-width='3'/%3E%3Cpath d='M 25 38 C 25 22, 72 22, 72 40 C 72 51, 59 56, 46 55 C 36 55, 29 59, 25 65 C 23 56, 26 48, 25 38 Z' fill='%23f8fafc' stroke='%23090d16' stroke-width='3'/%3E%3Ccircle cx='33' cy='40' r='7.5' fill='%23090d16'/%3E%3Ccircle cx='57' cy='40' r='8' fill='%23090d16'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="../css/main.css">
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 bg-slate-950">
-</div>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[#090d16] text-slate-100">
+
+  <main class="w-full max-w-md rounded-3xl bg-slate-900/90 border border-slate-800 p-6 sm:p-8 shadow-2xl space-y-6">
+    <div class="flex flex-col items-center text-center space-y-3">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center text-2xl">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-white">Study Lab Quest</h1>
+        <p class="text-xs text-slate-400 mt-1">Plataforma gamificada de revisão, flashcards e simulados.</p>
+      </div>
+    </div>
+
+    <div id="auth-feedback" class="hidden p-3.5 rounded-2xl border text-xs font-bold text-center"></div>
+
+    <form id="form-login" onsubmit="return window.handleLoginSubmit(event)" class="space-y-4">
+      <div class="space-y-1.5">
+        <label for="login-email" class="block text-xs font-bold text-slate-300">E-mail</label>
+        <input type="email" id="login-email" autocomplete="email" required placeholder="seuemail@exemplo.com"
+               class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+      </div>
+      <div class="space-y-1.5">
+        <label for="login-password" class="block text-xs font-bold text-slate-300">Senha</label>
+        <input type="password" id="login-password" autocomplete="current-password" required placeholder="••••••••"
+               class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+      </div>
+      <button type="submit" id="btn-submit-login" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+        Entrar
+      </button>
+      <div class="text-center pt-1">
+        <button type="button" onclick="window.showAuthView('forgot')" class="text-xs font-bold text-emerald-400 hover:underline cursor-pointer">
+          Esqueci minha senha
+        </button>
+      </div>
+    </form>
+
+    <form id="form-forgot" onsubmit="return window.handleForgotPasswordSubmit(event)" class="hidden space-y-4">
+      <div class="space-y-1.5">
+        <label for="forgot-email" class="block text-xs font-bold text-slate-300">E-mail cadastrado</label>
+        <input type="email" id="forgot-email" autocomplete="email" required placeholder="seuemail@exemplo.com"
+               class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+      </div>
+      <button type="submit" id="btn-submit-forgot" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+        Enviar link de redefinição
+      </button>
+      <div class="text-center pt-1">
+        <button type="button" onclick="window.showAuthView('login')" class="text-xs font-bold text-slate-400 hover:text-white hover:underline cursor-pointer">
+          Voltar para o login
+        </button>
+      </div>
+    </form>
+
+    <form id="form-reset-password" onsubmit="return window.handleResetPasswordSubmit(event)" class="hidden space-y-4">
+      <div class="space-y-1.5">
+        <label for="reset-password" class="block text-xs font-bold text-slate-300">Nova senha (mínimo 8 caracteres)</label>
+        <input type="password" id="reset-password" autocomplete="new-password" required minlength="8" placeholder="••••••••"
+               class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+      </div>
+      <div class="space-y-1.5">
+        <label for="reset-password-confirm" class="block text-xs font-bold text-slate-300">Confirmar nova senha</label>
+        <input type="password" id="reset-password-confirm" autocomplete="new-password" required minlength="8" placeholder="••••••••"
+               class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+      </div>
+      <button type="submit" id="btn-submit-reset" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+        Salvar nova senha
+      </button>
+    </form>
+  </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/auth.js"></script>
