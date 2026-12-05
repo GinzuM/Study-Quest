@@ -365,7 +365,7 @@ window.syncProfileToSupabase = async function() {
     await window.supabaseClient.from('profiles').upsert({
       id: window.currentSessionUser.id,
       email: window.currentSessionUser.email,
-      username: window.userState.name,
+      username: String(window.userState.name || 'Estudante').trim().slice(0, 40),
       total_xp: window.userState.xp,
       coins: window.userState.coins,
       last_course: window.userState.activeCourse,
@@ -390,10 +390,7 @@ window.fetchSupabaseLeaderboard = async function() {
   if (window.supabaseClient) {
     try {
       const { data, error } = await window.supabaseClient
-        .from('profiles')
-        .select('*')
-        .order('total_xp', { ascending: false })
-        .limit(30);
+        .rpc('get_leaderboard', { limit_count: 30 });
 
       if (!error && data && data.length > 0) {
         const visibleProfiles = data.filter(p => !p.hide_from_leaderboard);

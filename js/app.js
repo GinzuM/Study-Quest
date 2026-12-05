@@ -318,8 +318,30 @@ window.updateAllUserUI = function() {
   renderMonthCalendar();
 };
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeAvatarForRender(avatar) {
+  if (!avatar || typeof avatar !== 'object') return {};
+  const clean = {};
+  for (const [key, val] of Object.entries(avatar)) {
+    if (typeof val === 'string') {
+      clean[key] = val.replace(/[<>"'`&]/g, '').replace(/javascript:/gi, '').slice(0, 40);
+    } else if (typeof val === 'number' || typeof val === 'boolean') {
+      clean[key] = val;
+    }
+  }
+  return clean;
+}
+
 window.renderLeaderboards = function() {
-  const sorted = [...window.friendsList].sort((a, b) => b.xp - a.xp);
+  const sorted = [...window.friendsList].sort((a, b) => (Number(b.xp) || 0) - (Number(a.xp) || 0));
   const fullList = document.getElementById('leaderboardList');
   const miniList = document.getElementById('deskMiniLeaderboard');
 
@@ -327,17 +349,22 @@ window.renderLeaderboards = function() {
     if (sorted.length === 0) {
       fullList.innerHTML = `<div class="p-4 text-center text-xs opacity-70">Nenhum estudante visível no placar ainda (sua conta ADM está oculta).</div>`;
     } else {
-      fullList.innerHTML = sorted.map((f, idx) => `
+      fullList.innerHTML = sorted.map((f, idx) => {
+        const safeName = escapeHtml(f.name || 'Estudante');
+        const safeIcon = escapeHtml(f.courseIcon || '🧩');
+        const safeXp = Number(f.xp) || 0;
+        const safeAvatar = sanitizeAvatarForRender(f.avatar);
+        return `
         <div class="p-3.5 rounded-2xl border-2 ${f.isMe ? 'border-emerald-400 bg-emerald-950/20' : 'border-slate-700/80 bg-slate-900/60'} flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <span class="w-6 text-center font-extrabold text-sm ${idx === 0 ? 'text-amber-400' : 'opacity-60'}">${idx + 1}º</span>
             <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 border-slate-600 shrink-0 bg-slate-900">
-              ${window.renderAvatarSvg(f.avatar)}
+              ${window.renderAvatarSvg(safeAvatar)}
             </div>
             <div>
               <div class="font-bold text-sm flex items-center gap-1.5">
-                <span>${f.name}</span>
-                <span>${f.courseIcon || '🧩'}</span>
+                <span>${safeName}</span>
+                <span>${safeIcon}</span>
                 ${f.isMe ? '<span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-md font-extrabold">Você</span>' : ''}
               </div>
               <div class="text-[11px] font-bold text-emerald-400">
@@ -345,9 +372,10 @@ window.renderLeaderboards = function() {
               </div>
             </div>
           </div>
-          <span class="font-extrabold text-sm text-amber-400">${f.xp} XP</span>
+          <span class="font-extrabold text-sm text-amber-400">${safeXp} XP</span>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
   }
 
@@ -355,16 +383,21 @@ window.renderLeaderboards = function() {
     if (sorted.length === 0) {
       miniList.innerHTML = `<div class="text-xs opacity-60 p-2">Conta ADM Oculta do Placar</div>`;
     } else {
-      miniList.innerHTML = sorted.slice(0, 5).map((f, idx) => `
+      miniList.innerHTML = sorted.slice(0, 5).map((f, idx) => {
+        const safeName = escapeHtml(f.name || 'Estudante');
+        const safeXp = Number(f.xp) || 0;
+        const safeAvatar = sanitizeAvatarForRender(f.avatar);
+        return `
         <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs">
           <div class="flex items-center gap-2 min-w-0">
             <span class="font-extrabold text-amber-400">${idx + 1}º</span>
-            <div class="w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-slate-900">${window.renderAvatarSvg(f.avatar)}</div>
-            <span class="font-bold truncate">${f.name}</span>
+            <div class="w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-slate-900">${window.renderAvatarSvg(safeAvatar)}</div>
+            <span class="font-bold truncate">${safeName}</span>
           </div>
-          <span class="font-extrabold text-amber-300 shrink-0">${f.xp} XP</span>
+          <span class="font-extrabold text-amber-300 shrink-0">${safeXp} XP</span>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
   }
 };
