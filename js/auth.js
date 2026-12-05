@@ -14,6 +14,9 @@ const MSG_PREV_CLOSED = 'A sessão anterior foi encerrada.';
 let supabaseClient = null;
 let sessionRealtimeChannel = null;
 let sessionHeartbeatTimer = null;
+let sessionVisibilityTimer = null;
+let sessionVisibilityHandler = null;
+let consecutiveSessionErrors = 0;
 let isKickingOut = false;
 let isLoggingIn = false;
 let isRecoveryModeActive = false;
@@ -168,6 +171,14 @@ function cleanupSessionWatchers() {
     clearInterval(sessionHeartbeatTimer);
     sessionHeartbeatTimer = null;
   }
+  if (sessionVisibilityTimer) {
+    clearTimeout(sessionVisibilityTimer);
+    sessionVisibilityTimer = null;
+  }
+  if (sessionVisibilityHandler) {
+    document.removeEventListener('visibilitychange', sessionVisibilityHandler);
+    sessionVisibilityHandler = null;
+  }
   if (sessionRealtimeChannel && supabaseClient) {
     try { supabaseClient.removeChannel(sessionRealtimeChannel); } catch (e) {}
     sessionRealtimeChannel = null;
@@ -212,18 +223,71 @@ async function registerSingleSession(userId) {
   return { replacedPrevious };
 }
 
-async function isCurrentDeviceSessionValid(userId) {
+async function verifyDeviceSession(userId) {
   const localToken = getLocalSessionToken();
-  if (!localToken) return false;
+  if (!localToken) return 'mismatch';
 
-  const { data, error } = await supabaseClient
-    .from('user_sessions')
-    .select('session_token')
-    .eq('user_id', userId)
-    .maybeSingle();
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return 'transient_error';
+  }
 
-  if (error || !data || !data.session_token) return false;
-  return data.session_token === localToken;
+  const queryRemote = async () => {
+    return await supabaseClient
+      .from('user_sessions')
+      .select('session_token')
+      .eq('user_id', userId)
+      .maybeSingle();
+  };
+
+  try {
+    let { data, error } = await queryRemote();
+
+    if (error) {
+      // Confirma se a sessao ainda existe no servidor (evita expulsar por oscilacao de rede ou refresh em andamento)
+      const { data: sessData, error: sessErr } = await supabaseClient.auth.getSession();
+      if (!sessErr && !sessData?.session) {
+        return 'mismatch';
+      }
+      await new Promise((r) => setTimeout(r, 1200));
+      ({ data, error } = await queryRemote());
+      if (error) return 'transient_error';
+    }
+
+    if (!data || !data.session_token) return 'mismatch';
+    return data.session_token === localToken ? 'valid' : 'mismatch';
+  } catch (e) {
+    return 'transient_error';
+  }
+}
+
+async function enforceDeviceSession(userId) {
+  const status = await verifyDeviceSession(userId);
+  if (status === 'valid') {
+    consecutiveSessionErrors = 0;
+    return true;
+  }
+  if (status === 'mismatch') {
+    consecutiveSessionErrors = 0;
+    await kickOutSession('session_replaced');
+    return false;
+  }
+  consecutiveSessionErrors += 1;
+  if (consecutiveSessionErrors >= 3) {
+    consecutiveSessionErrors = 0;
+    await kickOutSession('session_replaced');
+    return false;
+  }
+  return true;
+}
+
+async function isCurrentDeviceSessionValid(userId) {
+  const status = await verifyDeviceSession(userId);
+  if (status === 'mismatch') return false;
+  if (status === 'valid') {
+    consecutiveSessionErrors = 0;
+    return true;
+  }
+  return true;
 }
 
 async function kickOutSession(reason = 'session_replaced') {
@@ -251,6 +315,7 @@ async function kickOutSession(reason = 'session_replaced') {
 
 function startSingleSessionWatcher(userId) {
   cleanupSessionWatchers();
+  consecutiveSessionErrors = 0;
 
   sessionRealtimeChannel = supabaseClient
     .channel(`quest-single-session-${userId}`)
@@ -276,17 +341,21 @@ function startSingleSessionWatcher(userId) {
     )
     .subscribe();
 
-  document.addEventListener('visibilitychange', async () => {
+  sessionVisibilityHandler = () => {
     if (document.visibilityState === 'visible' && window.currentSessionUser) {
-      const valid = await isCurrentDeviceSessionValid(userId);
-      if (!valid) kickOutSession('session_replaced');
+      if (sessionVisibilityTimer) clearTimeout(sessionVisibilityTimer);
+      sessionVisibilityTimer = setTimeout(() => {
+        if (window.currentSessionUser) {
+          enforceDeviceSession(userId);
+        }
+      }, 1500);
     }
-  });
+  };
+  document.addEventListener('visibilitychange', sessionVisibilityHandler);
 
-  sessionHeartbeatTimer = setInterval(async () => {
+  sessionHeartbeatTimer = setInterval(() => {
     if (!window.currentSessionUser) return;
-    const valid = await isCurrentDeviceSessionValid(userId);
-    if (!valid) kickOutSession('session_replaced');
+    enforceDeviceSession(userId);
   }, 60000);
 }
 
